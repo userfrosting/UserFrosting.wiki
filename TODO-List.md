@@ -1,6 +1,4 @@
-### TODO Tasks
-
-These are features to be added in future releases.
+### These are features to be added in future releases.
 
 * Deploy CSRF tokens on all forms and add "bulletproof sessions" as per http://blog.teamtreehouse.com/how-to-create-bulletproof-sessions.
 * Add OAuth support, for users to create accounts and log in via Facebook/Google.
