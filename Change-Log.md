@@ -1,4 +1,4 @@
-### Change Log - v0.2.0
+### Change Log - v0.2.0 **_Development Branch_**
 
 * Converted all DB calls to PDO.
 * Renamed "permissions" to "groups". Same concept, but using the word "group" suggests that it can be used for more than just access control.
