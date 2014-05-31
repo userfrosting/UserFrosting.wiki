@@ -13,8 +13,9 @@
 ## Frontend Design
 
 * Deploy the jqueryvalidator plugin for client-side validation (as opposed to our own, clunkier validator).
-* Filter user list by name, group membership, etc.
+* Allow user list page to filter user list by name, group membership, etc.  Paginate if user list becomes very long.
 * "Remember me" feature
+* Graph for new users/day, signins per day, etc
 
 ## Language support
 
@@ -25,8 +26,13 @@
 
 * Full directory/subdirectory management tool for pages.
 * Add ability for admins to add/remove user account fields, without having to modify code.
+* Add ability for admins to do a "password reset" on user accounts
 
 ## Data flow
 
 * Continue improving error-handling and rendering system.
 * Auto-redirect to last visited page on login
+
+## Other ideas
+
+* Server-side JS?
