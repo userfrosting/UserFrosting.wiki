@@ -18,6 +18,9 @@
 
 ## Language support
 
+* Standardize all site messages using the `lang` function
+* Add more languages
+
 ## Data management
 
 * Full directory/subdirectory management tool for pages.
