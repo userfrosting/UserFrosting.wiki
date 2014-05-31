@@ -1,5 +1,5 @@
 ## API pages
-* combine and rename some of the api pages (all the "load permission" pages should be in one page and have optional parameters)
+* Add any additional API pages that might be useful in the future
 * Make sure all API pages sanitize input using `class_validator.php`
 
 ## Permissions management
