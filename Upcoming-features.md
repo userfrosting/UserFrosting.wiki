@@ -3,7 +3,7 @@
 ## Authentication
 
 * Add OAuth support, for users to create accounts and log in via Facebook/Google.
-* Admin can allow users to log in via email address instead of username
+* (Added Butterflyknife) Admin can allow users to log in via email address instead of username
 
 ## Security
 
@@ -38,3 +38,6 @@
 ## Other ideas
 
 * Server-side JS?
+* PM System
+* Profile managment per user
+* Online Users (shows logged in users navigating the site in the last X minutes)
