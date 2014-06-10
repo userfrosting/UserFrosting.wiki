@@ -17,6 +17,7 @@
 * Allow user list page to filter user list by name, group membership, etc.  Paginate if user list becomes very long.
 * "Remember me" feature
 * Graph for new users/day, signins per day, etc
+* Timezone support
 
 ## Language support
 
