@@ -2,8 +2,8 @@
 
 ## Authentication
 
-* Add OAuth support, for users to create accounts and log in via Facebook/Google.
-* (Added Butterflyknife) Admin can allow users to log in via email address instead of username
+- [ ] Add OAuth support, for users to create accounts and log in via Facebook/Google.
+- [ ] (Added Butterflyknife) Admin can allow users to log in via email address instead of username
 
 ## Security
 
