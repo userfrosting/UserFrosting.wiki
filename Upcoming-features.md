@@ -3,42 +3,46 @@
 ## Authentication
 
 - [ ] Add OAuth support, for users to create accounts and log in via Facebook/Google.
-- [ ] (Added Butterflyknife) Admin can allow users to log in via email address instead of username
+- [x] Admin can allow users to log in via email address instead of username (added butterflyknife)
 
 ## Security
 
-* Deploy CSRF tokens on all forms and add "bulletproof sessions" as per http://blog.teamtreehouse.com/how-to-create-bulletproof-sessions.
-* Admin control over session timeout
+- [ ] Deploy CSRF tokens on all forms and add "bulletproof sessions" as per http://blog.teamtreehouse.com/how-to-create-bulletproof-sessions.
+- [ ] Admin control over session timeout
 
 ## Frontend Design
 
-* Deploy the jqueryvalidator plugin for client-side validation (as opposed to our own, clunkier validator).
-* Convert all `.click()` items for dialogs into `.submit()` and add appropriate `form` elements.
-* Allow user list page to filter user list by name, group membership, etc.  Paginate if user list becomes very long.
-* "Remember me" feature
-* Graph for new users/day, signins per day, etc
-* Timezone support
+- [ ] Deploy the jqueryvalidator plugin for client-side validation (as opposed to our own, clunkier validator).
+- [ ] Convert all `.click()` items for dialogs into `.submit()` and add appropriate `form` elements.
+- [ ] Allow user list page to filter user list by name, group membership, etc.  Paginate if user list becomes very long.
+- [ ] "Remember me" feature
+- [ ] Graph for new users/day, signins per day, etc
+- [ ] Timezone support
 
 ## Language support
 
-* Standardize all site messages using the `lang` function
-* Add more languages
+- [ ] Standardize all site messages using the `lang` function
+- [ ] Add more languages
 
 ## Data management
 
-* Full directory/subdirectory management tool for pages.
-* Add ability for admins to add/remove user account fields, without having to modify code.
-* Add ability for admins to do a "password reset" on user accounts.
-* Add ability for admins to enable/disable captcha.
+- [ ] Full directory/subdirectory management tool for pages.
+- [ ] Add ability for admins to add/remove user account fields, without having to modify code.
+- [ ] Add ability for admins to do a "password reset" on user accounts.
+- [ ] Add ability for admins to enable/disable captcha.
 
 ## Data flow
 
-* Continue improving error-handling and rendering system.  Two types of errors: "immediate" and "after reload".
-* Auto-redirect to last visited page on login
+- [ ] Continue improving error-handling and rendering system.  Two types of errors: "immediate" and "after reload".
+- [ ] Auto-redirect to last visited page on login
+
+## Database structure
+
+- [ ] Break user table into `users` and `user_events`?
 
 ## Other ideas
 
-* Server-side JS?
-* PM System
-* Profile managment per user
-* Online Users (shows logged in users navigating the site in the last X minutes)
+- [ ] Server-side JS?
+- [ ] PM System
+- [ ] Profile managment per user
+- [ ] Online Users (shows logged in users navigating the site in the last X minutes)
