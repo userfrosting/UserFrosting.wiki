@@ -9,6 +9,7 @@
 
 - [ ] Deploy CSRF tokens on all forms and add "bulletproof sessions" as per http://blog.teamtreehouse.com/how-to-create-bulletproof-sessions.
 - [ ] Admin control over session timeout
+- [ ] Eliminate temporary passwords, use reset link instead (is this done already?)
 
 ## Frontend Design
 
@@ -33,8 +34,9 @@
 
 ## Data flow
 
-- [ ] Continue improving error-handling and rendering system.  Two types of errors: "immediate" and "after reload".
+- [ ] Continue improving error-handling and rendering system.  Two types of errors: "immediate" and "after reload".  Do we still like the idea of having an "error stream" api (`user_alerts`)?
 - [ ] Auto-redirect to last visited page on login
+- [ ] Consolidate server-side validation into the `Validator` class
 
 ## Database structure
 
