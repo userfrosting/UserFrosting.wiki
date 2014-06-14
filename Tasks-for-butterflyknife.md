@@ -3,8 +3,8 @@
 * Test security when directly calling API pages
 
 ## Permissions management
-* Page for permits (adds and removes authorization for various functions in secure_functions.php, enumerate all possible secure functions with api/load_secure_functions.php.  Modify permissions for users, groups, and control page access (replace the Site Pages page))
-* Accordion to organize permissions for groups and users
+* Display user-level permits
+* Accordion to organize permits for groups and users
 
 ## Group management
 * Separate page for group management (edit group names, home pages, etc, add users to a group from the group page, edit permits for groups)
