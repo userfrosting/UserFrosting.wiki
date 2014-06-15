@@ -31,9 +31,11 @@
 - [ ] Add ability for admins to add/remove user account fields, without having to modify code.
 - [ ] Add ability for admins to do a "password reset" on user accounts.
 - [ ] Add ability for admins to enable/disable captcha.
+- [ ] Add ability for admins to bulk add/remove users from groups.
 
 ## Data flow
 
+- [ ] Do we really need `account/index.php` since it just redirects to the user home page anyway?  Maybe we can forward users directly from `process_login.php`.
 - [ ] Continue improving error-handling and rendering system.  Two types of errors: "immediate" and "after reload".  Do we still like the idea of having an "error stream" api (`user_alerts`)?
 - [ ] Auto-redirect to last visited page on login
 - [ ] Consolidate server-side validation into the `Validator` class
