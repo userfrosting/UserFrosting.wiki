@@ -2,17 +2,33 @@
 
 ## Overview
 
-* Users
-* Groups
+### Users
+### Groups
+### Account Pages
+### Actions
 
 ## Main Features
 
-* Authentication
-* Authorization
-* User Management
-* Templating
+### Separation of frontend and backend
+### Authentication
+### Authorization
+### User Management
+### Templating
 
 ## Design Principles
+
+### No assembly required
+
+If you're reading this, chances are that you already have a web project in mind.  You may have even started to code and write content for your project.  But whether it's a private forum for your WoW guild, an employee management system for your small business, or the next big social network, we're guessing that you probably want to get started on implementing your awesome new idea as quickly as possible. 
+
+You're here because you need a way to manage user accounts for your service/forum/orbital laser cannon, and you don't want to reinvent the wheel.  There are, of course, frameworks that can do user management, but you don't want to spend your valuable time learning the ins and outs of a particular framework, only to discover that it's not really what you need.  You might also have some existing code and content that you don't want to have to rewrite to fit the framework's way of doing things.  UserFrosting is meant for developers who want to take advantage of a pre-designed user management system, but write their own code in native PHP.
+
+Whatever the case may be, you probably want something that is ready to go straight out of the box, without forcing you to start from `Hello World`.  UserFrosting delivers this and more.  With some basic configuration and an easy-to-use installer, you'll be ready to create and manage user accounts in 5 minutes or less - all you need is a web server running PHP 5.3 or greater, and a SQL database.
+
+### Ease of use
+* Intuitive interface
+* Mobile ready
+
 
 ### Security
 UserFrosting is designed to address the most common security issues with websites that handle sensitive user data:
@@ -43,12 +59,6 @@ UserFrosting guards against this by sanitizing user input before storing or othe
 Whereas XSS tricks the _user_ into executing malicious code, SQL injection tricks the _server_ into executing malicious code; in this case, SQL statements.  Thus, sites vulnerable to SQL injection can end up executing code that, for example, deletes a table or database.
 
 UserFrosting protects against this by using parameterized queries, which do not allow user-supplied data to be executed as code.  However there are always exceptions, and we would be glad to have some contributors test and/or help patch any possible remaining SQL injection vulnerabilities.
-
-
-### No tools required
-### Ease of use
-* Intuitive interface
-* Mobile ready
 
 ### Flexibility
 ### Extendability
