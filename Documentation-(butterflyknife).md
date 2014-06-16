@@ -1,4 +1,6 @@
-## Overview of UserFrosting 0.2.0 (butterflyknife)
+# UserFrosting 0.2.0 (butterflyknife)
+
+## Overview
 
 * Users
 * Groups
@@ -12,7 +14,7 @@
 
 ## Design Principles
 
-### Secure
+### Security
 UserFrosting is designed to address the most common security issues with websites that handle sensitive user data:
 
 #### SSL/HTTPS compatibility
@@ -44,9 +46,9 @@ UserFrosting protects against this by using parameterized queries, which do not 
 
 
 ### No tools required
-### Easy to use
+### Ease of use
 * Intuitive interface
 * Mobile ready
 
-### Flexible
-### Extendable
+### Flexibility
+### Extendability
