@@ -12,13 +12,13 @@
 - [ ] Eliminate temporary passwords, use reset link instead (is this done already?)
 
 ## Frontend Design
-
-- [ ] Deploy the jqueryvalidator plugin for client-side validation (as opposed to our own, clunkier validator).
+- [ ] Add group description field.
 - [ ] Convert all `.click()` items for dialogs into `.submit()` and add appropriate `form` elements.
 - [ ] Allow user list page to filter user list by name, group membership, etc.  Paginate if user list becomes very long.
 - [ ] "Remember me" feature
 - [ ] Graph for new users/day, signins per day, etc
 - [ ] Timezone support
+- [ ] Deploy the jqueryvalidator plugin for client-side validation (as opposed to our own, clunkier validator).
 
 ## Language support
 
@@ -32,6 +32,7 @@
 - [ ] Add ability for admins to do a "password reset" on user accounts.
 - [ ] Add ability for admins to enable/disable captcha.
 - [ ] Add ability for admins to bulk add/remove users from groups.
+- [ ] Expand authorization feature to control other types of resources besides actions (e.g. links, templates, images, etc).
 
 ## Data flow
 
