@@ -3,6 +3,11 @@
 ## Overview
 
 ### Users
+
+UserFrosting is all about, well, users.  Specifically, it's for situations when you want users of your site to have an account on your site and be able to log in with a username (or email address) and password.  This is known as **authentication**.  You may also want your users to be able to manage their account information (such as changing their email address, password, or other information), or register a new account for themselves when they visit your site.  You may also want to control what individual users will see when they log into your site, and what types of things they can or cannot do when logged in.  This last concept is often referred to as **authorization**.
+
+
+
 ### Groups
 ### Account Pages
 ### Actions
