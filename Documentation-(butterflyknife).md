@@ -6,7 +6,9 @@
 
 UserFrosting is all about, well, users.  Specifically, it's for situations when you want users of your site to have an account on your site and be able to log in with a username (or email address) and password.  This is known as **authentication**.  You may also want your users to be able to manage their account information (such as changing their email address, password, or other information), or register a new account for themselves when they visit your site.  You may also want to control what individual users will see when they log into your site, and what types of things they can or cannot do when logged in.  This last concept is often referred to as **authorization**.
 
+User accounts can be created in two ways: by another user who is authorized to create user accounts (such as site administrators), or directly through self-registration from the "registration" page.  This second method can be enabled or disabled by administrators through the "site settings" page.  Self-registered users can also be required to activate their account through an email link.  If this feature is enabled (through the "email activation" button in site settings), newly registered users will be emailed a link containing a unique activation token.  The user must then click this link before they will be able to log in.  Accounts can also be manually activated by administrators.  For more details on account registration and activation, see the "Account Registration" page.
 
+Administrators can also edit user details, temporarily disable user accounts from the "users" page, or delete a user account entirely.  For more information, see the "User Management" section.
 
 ### Groups
 ### Account Pages
