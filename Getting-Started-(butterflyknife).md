@@ -1,6 +1,10 @@
-# UserFrosting 0.2.0 (butterflyknife)
+# Getting Started with UserFrosting 0.2.0 (butterflyknife)
 
 ## Overview
+
+
+
+## Components
 
 ### Users
 
@@ -19,6 +23,30 @@ Groups can be managed from the "Groups" page under "Site Settings".  Here, one m
 Groups can be authorized to perform certain actions or access certain pages.  Users automatically gain all the permissions associated with all groups to which they belong.  UserFrosting uses a default-deny authorization scheme, which means that users can only be denied access to an action or page by being omitted from groups that have that access.  For more information, see the "Authorization" section.
 
 ### Account Pages
+
+**Account pages** make up the navigable content of your site.  Each page is implemented as a `.php` file, and can contain PHP, HTML, and Javascript.  We recommend that you separate your visible content (HTML) from the PHP as much as possible as a best practice.  This can be done by using Javascript/AJAX to mediate interaction between your account pages and a set of backend `api pages`.  For more information on this, see the section "Separation of frontend and backend".
+
+The default installation comes with the following pages:
+* `account_settings.php`: The page where users can change their email address and password.
+* `dashboard.php`: A sample dashboard page for users.  Doesn't do anything currently, but could be used to display messages, a feed, or other high-importance information.
+* `dashboard_admin.php`: A sample dashboard page for administrators.  Doesn't do anything currently, but could be used to display site statistics, monitor user activity, or manage other activities.
+* `groups.php`: The page where administrators can manage groups.  Allows admins to create, edit, and delete groups, set default and default primary groups.
+* `header.php`: Not a navigable page.  Renders the appropriate menu bars for users, usually loaded from other pages via jQuery, for example:
+````
+$('.navbar').load('header.php', function() {
+    $('.navitem-dashboard').addClass('active');
+});
+````
+* `includes.php`: Not a navigable page.  Loads core jQuery, bootstrap, and UserFrosting javascript modules.  Also, applies appropriate CSS styles for users.
+* `index.php`: The first page that users are sent to upon login.  Automatically redirects users to their home page.
+`logout.php`: Logs the current user out.  We may move this to the `api` directory soon.
+`site_authorization.php`: The page where administrators can manage user, group, and page authorization.  See "Authorization" for more information.
+`site_settings.php`: The page where administrators can change settings for the site, including site name, enable or disable account registration, email login, and more.
+`user_details.php`: The page where administrators can view and edit details for a user, including group membership.  Takes the GET parameter `id`, where `id` is the id of the user to be displayed. 
+`users.php`: The page where administrators can view a list of all users, edit their account information, activate, disable, and delete accounts.
+
+These are located in the `account` subdirectory.  You can manually add additional subdirectories in `models/config.php` by adding the path to the `$page_include_paths` array.
+
 ### Actions
 
 ## Main Features
