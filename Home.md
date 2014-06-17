@@ -59,7 +59,67 @@ $('.navbar').load('header.php', function() {
 
 These are located in the `account` subdirectory.  You can manually add additional subdirectories in `models/config.php` by adding the path to the `$page_include_paths` array.
 
-### Actions
+### Secure Actions
+
+Like UserCake, the first version of UserFrosting was only able to control access at the page level.  Each group either had or didn't have access to a particular page.  When I started implementing the tutor management system for [my company](http://bloomingtontutors.com), I quickly realized that I needed to be able to allow different users access to different resources on the same page.  Furthermore, I realized that I needed a user's authorization to depend on certain contexts.  For example, I wanted to allow tutors to edit a student's details, but only if they had been assigned to that student.  Of course, this could be implemented with something like:
+````
+if (hasStudent($loggedInUser->user_id, $student_id)){
+  updateUser($student_id, ...);
+}
+````
+But I didn't want to hard code these rules throughout my site, and then have to manually update each one if I wanted to change permission rules.  I needed a solution that allowed contextual access control, with all of the rules kept in one place.
+
+Enter the concept of **secure actions**.  Secure actions are functions that perform some atomic operation, such as modifying a user, assigning a user to a group, or viewing a list of users.  They are special because, when they are called, they first check to see if the user who called them is authorized to perform that action with the specified parameters.  This is achieved through PHP's reflective programming API, which allows a running to script to "know thyself."  A secure action calls the `checkActionPermissionSelf` function, which looks up the name of the function in the database to see if the current user (or their groups) is authorized to call it.  If so, the parameters supplied to the function are checked against one or more **permits**.  Permits are functions that check if supplied parameters meet certain criteria, and then return a true/false value.  For example, the permit `isLoggedInUser(user_id)` checks to see whether the supplied `user_id` matches the `user_id` of the currently logged in user.  If (and only if) the user passes all of the required permits for that action, then the secure function proceeds to execute.
+
+The default secure actions that come with UserFrosting are contained in `models/secure_functions.php`, and consist of the following:
+* activateUser
+* addUserToGroup
+* createGroup
+* createGroupActionPermit
+* createUser
+* createUserActionPermit
+* deleteGroup
+* deleteGroupActionPermit
+* deleteUser
+* deleteUserActionPermit
+* loadGroup
+* loadGroupActionPermits
+* loadGroups
+* loadPermissionValidators
+* loadPresetPermitOptions
+* loadSecureFunctions
+* loadSitePages
+* loadSiteSettings
+* loadUser
+* loadUserActionPermits
+* loadUserGroups
+* loadUsers
+* loadUsersInGroup
+* removeUserFromGroup
+* updateGroup
+* updateGroupActionPermit
+* updatePageGroupLink
+* updateSiteSettings
+* updateUserActionPermit
+* updateUserDisplayName
+* updateUserEmail
+* updateUserEnabled
+* updateUserPassword
+* updateUserPrimaryGroup
+* updateUserTitle
+
+The default permit validators are contained in `models/authorization.php`, and consist of the following:
+* always()
+* isLoggedInUser(user_id)
+* isLoggedInUserInGroup(group_id)
+* isUserPrimaryGroup(user_id, group_id)
+* isSameGroup(group_id, group_id_2)
+* isDefaultGroup(group_id)
+* isActive(user_id)
+
+You may of course add additional secure actions and permit validators - and will probably need to if you want to control access to the other features you create for your site.
+
+For more information, see the "Authorization" section.
 
 ## Main Features
 
