@@ -135,13 +135,18 @@ For security and user experience, data submitted by the user must be validated. 
 
 On the frontend, validation is done via the `validateFormFields` function, located in `js/userfrosting.js`.  When this function is called on a form, it checks all submitted values against their validation rules.  These rules are specified by the `data-validate` attribute for the given field.  For example,
 ````
-<input type='text' class='form-control' name='user_title' autocomplete='off' data-validate='{\"minLength\": 1, \"maxLength\": 100, \"label\": \"Title\" }/>
+<input type='text' class='form-control' name='user_title' autocomplete='off' 
+data-validate='{\"minLength\": 1, \"maxLength\": 100, \"label\": \"Title\" }/>
 ````
-tells us that the field `user_title` must be at least 1 character and at most 100 characters long.  If the form values pass frontend validation, they are submitted to the appropriate backend API page.  On the backend, values are rechecked with the corresponding server-side rules, and potentially destructive data is neutralized using PHP's `htmlentities`.  If they fail validation on the backend, an error is pushed to the **error stream** and an error code is returned to the frontend.
+tells us that the field `user_title` must be at least 1 character and at most 100 characters long.  If the form values pass frontend validation, they are submitted to the appropriate backend API page.  On the backend, values are rechecked with the corresponding server-side rules, and potentially destructive data is neutralized using PHP's `htmlentities`.  If they fail validation on the backend, an error is pushed to the **alert stream** and an error code is returned to the frontend.
 
 ### Error Handling
 
+Errors can occur at any point in the software, from the database all the way up to the frontend.  These errors can include runtime PHP errors, database errors, invalid data errors, or server errors.  Some errors, such as those raised by validating data, should be conveyed to the frontend user.  Others, however, should not be conveyed for security reasons, or should be "genericized" to explain that there was an error but without giving any details.  For example, you would not want users to know the details about a bug in your PHP code which they could potentially exploit, but you do want to let them know that something went wrong.
 
+UserFrosting communicates information about errors (and exceptions, which are converted to errors) through the **alert stream**.  This is simply a PHP `SESSION` variable, which contains of an array of error messages.  It also contains an array of "success" messages, for when you want to let a user know that an action was completed successfully.  Backend functions can directly add messages to the alert stream through the PHP `addAlert` function, located in `models/funcs.php`.  These messages can then be accessed through the API page `user_alerts.php`, and rendered as necessary on frontend pages.  Frontend pages can also add messages to the alert stream by POSTing to `user_alerts.php`.  Once messages have been fetched from the stream, they are removed.
+
+Other API pages return an error code, rather than the messages themselves.  This is because you may want to reload a page before displaying a message, and thus the alert stream allows messages to persist between page reloads.  For example if you create a new user, you may want to reload the list of users and then display a "user successfully created" message.
 
 ### Authentication
 ### Authorization
