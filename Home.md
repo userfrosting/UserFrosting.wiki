@@ -149,6 +149,13 @@ UserFrosting communicates information about errors (and exceptions, which are co
 Other API pages return an error code, rather than the messages themselves.  This is because you may want to reload a page before displaying a message, and thus the alert stream allows messages to persist between page reloads.  For example if you create a new user, you may want to reload the list of users and then display a "user successfully created" message.
 
 ### Authentication
+
+Users of your site **authenticate** ("log in") with a unique username and a password.  UserFrosting can also be configured to allow logging in with the user's email address instead of their username.  This makes it a little easier for your users, since they don't have to remember an additional piece of information.  However email addresses are by definition public pieces of information, making them slightly less secure than a username, which could be kept secret.
+
+Either way, UserFrosting provides strong account security for your users.  Passwords are never stored in plain text - they are always hashed before being added to the database.  UserFrosting uses the `password_hash` and `password_verify` functions to hash and validate passwords (new in PHP v5.5.0).  `password_hash` uses the [bcrypt](https://en.wikipedia.org/wiki/Bcrypt) algorithm, based on the Blowfish cipher.  This is stronger than SHA1 (used by UserCake), which has been demonstrated vulnerable to attack.  UserFrosting also appends a 22-character salt to user passwords, protecting against dictionary attacks.
+
+UserFrosting provides backwards compatibility for existing UserCake user databases that have passwords hashed with MD5.  User accounts that have been hashed with MD5 will automatically be updated to the new encryption standard when the user successfully logs in.
+
 ### Authorization
 ### User Management
 ### Templating
