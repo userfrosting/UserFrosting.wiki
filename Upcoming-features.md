@@ -9,7 +9,7 @@
 
 - [ ] Deploy CSRF tokens on all forms and add "bulletproof sessions" as per http://blog.teamtreehouse.com/how-to-create-bulletproof-sessions.
 - [ ] Admin control over session timeout
-- [ ] Eliminate temporary passwords, use reset link instead (is this done already?)
+- [x] Eliminate temporary passwords, use reset link instead (is this done already?)
 
 ## Frontend Design
 - [ ] Add group description field.
