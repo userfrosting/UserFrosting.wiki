@@ -26,6 +26,8 @@ User accounts can be created in two ways: by another user who is authorized to c
 
 Administrators can also **edit** user details, temporarily **disable** user accounts from the "users" page, or **delete** a user account entirely.  For more information, see the "User Management" section.
 
+There is one special account, called the **root account**.  The root account is the first account created during the installation process (see "Installation").  It is defined as the account with `user_id` of `1`, although this can be changed in `models/config.php`.  The root account cannot be deleted, and is automatically granted permission for every action and page (see "Authorization").
+
 ### Groups
 
 **Groups** are used to control authorization for multiple users at once, as well as customize the appearance and layout of the pages that each user sees.  Each user can belong to one or more groups, but only one group will be considered the user's **primary group**.  The primary group is used to determine which page the user will land on when they log in, as well as the formatting for their side menu bar.  Primary group assignment can also be used as a criteria for authorization: for example, you may authorize a group of site moderators to disable user accounts, but only for users whose primary group is "User".  For more details, see the "Authorization" section.
@@ -129,6 +131,9 @@ Actions are also implemented as PHP functions, and can be found in `models/secur
 
 This tells us that users in group `4` can only perform the action `updateUser` if the `user_id` of the user they wish to update has a primary group with `group_id=3`, and they are also a member of group `3`.  If multiple rows are matched, only one row needs to succeed to permit access.  Thus, joining permits via `&` within a row serves as an AND operation, while having multiple rows for the same user (or group) and action serves as an OR operation.
 
+The root user automatically has permission for all actions in all contexts.
+
+For your convenience, UserFrosting provides a simple interface for managing user and group-level authorization.  This can be found under "Site Settings -> Authorization" in the admin menu.  We provide shortcuts for some common permission settings ("always", "isLoggedInUser", "isUserPrimaryGroup", etc) which are automatically converted to the appropriate permit string.  UserFrosting also comes preloaded with typical permission settings for the "Admin" and "User" groups.  You can also write your own custom permit strings and add them to the database manually.
 
 The default secure actions that come with UserFrosting are contained in `models/secure_functions.php`, and consist of the following:
 * activateUser
