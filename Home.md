@@ -119,9 +119,16 @@ In practice, systems of even moderate complexity end up requiring long, unwieldy
 
 **Rule-based access control** solves this problem by saying that a particular user can access a particular resource, subject to certain rules.  This provides more flexibility by allowing any computable procedure to be used as a rule, rather than a simple lookup.  However, this also means that site managers must have programming expertise and access to the codebase.  The code must then be changed whenever a change in authorization rules is required.
 
-UserFrosting attempts to combine the power of rule-based access with the simplicity of ACLs through its **secure function** feature.  Secure functions control user access in terms of the actions they can perform on a given resource/object.  These actions include the typical "create-read-update-delete" functions, but can also be extended to other types of actions, like disabling a user account, or linking a user to a group.  Individual users, as well as entire groups, can be granted permission to perform certain actions based on certain rules.  The 
+UserFrosting attempts to combine the power of rule-based access with the simplicity of ACLs through its **secure function** feature.  Secure functions control user access in terms of the actions they can perform on a given resource/object.  These actions include the typical "create-read-update-delete" functions, but can also be extended to other types of actions, like disabling a user account, or linking a user to a group.  Individual users, as well as entire groups, can be granted permission to perform certain actions based on certain rules.  Rules are implemented in PHP as functions that return a boolean (yes/no) value given some parameters and global attributes of the currently logged in user.  For example, `isLoggedInUser(user_id)` checks to see whether the supplied `user_id` matches the `user_id` of the currently logged in user.  These functions are called **permit validators**, and a small set of predefined permit validators are provided in `models/authorization.php` as member functions of the `PermissionValidator` class.
 
-In the `user_action_permit` and `group_action_permit` tables, 
+Actions are also implemented as PHP functions, and can be found in `models/secure_functions.php`.  The relationships between users (or groups), secure actions, and permits are defined in the `user_action_permit` and `group_action_permit` tables.  Each row in these tables contains a `user_id` (or `group_id`), the function name for a secure action (e.g. `deleteUser`), and a string of permit function names joined by `&`.  When a secure action is called, it determines whether the user is permitted to perform that action with the specified parameters.  It does this via the `checkPermissionSelf` function, found in `models/authorization.php`.  This function checks the `*_action_permit` tables for rows that match the action name and the user's `user_id`, as well as any rows that match the `group_id` of a group to which the user belongs.  For each row found, it runs the specified permit functions, matching the parameters supplied to the secure action with the parameter names in the permit functions.  For example, there might be a row that looks like:
+
+| id  | group_id | action | permits |
+| ------------- | ------------- | ------------- | ------------- |
+| 9 | 4 | updateUser | isUserPrimaryGroup(user_id,'3')&isLoggedInUserInGroup('3') |
+
+This tells us that users in group `4` can only perform the action `updateUser` if the `user_id` of the user they wish to update has a primary group with `group_id=3`, and they are also a member of group `3`.  If multiple rows are matched, only one row needs to succeed to permit access.  Thus, joining permits via `&` within a row serves as an AND operation, while having multiple rows for the same user (or group) and action serves as an OR operation.
+
 
 The default secure actions that come with UserFrosting are contained in `models/secure_functions.php`, and consist of the following:
 * activateUser
@@ -172,6 +179,9 @@ The default permit validators are contained in `models/authorization.php`, and c
 You may of course add additional secure actions and permit validators - and will probably need to if you want to control access to the other features you create for your site.
 
 ### User Management
+
+
+
 ### Templating
 
 ## Design Principles
