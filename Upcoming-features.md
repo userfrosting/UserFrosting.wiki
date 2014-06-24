@@ -12,6 +12,7 @@
 - [x] Eliminate temporary passwords, use reset link instead
 
 ## Frontend Design
+- [ ] Gravatar support (should be pretty easy, see https://en.gravatar.com/site/implement/images/php/)
 - [ ] Add group description field.
 - [ ] Convert all `.click()` items for dialogs into `.submit()` and add appropriate `form` elements.
 - [ ] Allow user list page to filter user list by name, group membership, etc.  Paginate if user list becomes very long.
