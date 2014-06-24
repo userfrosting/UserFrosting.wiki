@@ -9,7 +9,7 @@
 
 - [ ] Deploy CSRF tokens on all forms and add "bulletproof sessions" as per http://blog.teamtreehouse.com/how-to-create-bulletproof-sessions.
 - [ ] Admin control over session timeout
-- [x] Eliminate temporary passwords, use reset link instead (is this done already?)
+- [x] Eliminate temporary passwords, use reset link instead
 
 ## Frontend Design
 - [ ] Add group description field.
@@ -33,6 +33,7 @@
 - [ ] Add ability for admins to enable/disable captcha.
 - [ ] Add ability for admins to bulk add/remove users from groups.
 - [ ] Expand authorization feature to control other types of resources besides actions (e.g. links, templates, images, etc).
+- [ ] Persistent DB connection?
 
 ## Data flow
 
@@ -49,5 +50,6 @@
 
 - [ ] Server-side JS?
 - [ ] PM System
-- [ ] Profile managment per user
+- [ ] Profile management per user
 - [ ] Online Users (shows logged in users navigating the site in the last X minutes)
+- [ ] SMTP mail system
