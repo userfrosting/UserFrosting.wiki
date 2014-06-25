@@ -33,6 +33,7 @@
 - [ ] Add ability for admins to do a "password reset" on user accounts.
 - [ ] Add ability for admins to enable/disable captcha.
 - [ ] Add ability for admins to bulk add/remove users from groups.
+- [ ] Add ability to easily copy auth rules from one group to another.
 - [ ] Expand authorization feature to control other types of resources besides actions (e.g. links, templates, images, etc).
 - [ ] Persistent DB connection?
 
