@@ -9,3 +9,7 @@ The following is a list of commonly encountered problems when setting up UserFro
 #### Solution
 
 // Goes here
+
+#### Relevant issues and links
+
+// Goes here
