@@ -51,7 +51,7 @@
 ## Other ideas
 
 - [ ] Server-side JS?
-- [ ] PM System
+- [x] PM System - ( https://github.com/lilfade/UF-PMSystem )
 - [ ] Profile management per user
 - [ ] Online Users (shows logged in users navigating the site in the last X minutes)
 - [ ] SMTP mail system
