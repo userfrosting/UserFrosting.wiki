@@ -1,5 +1,11 @@
 ### These are features to be added in future releases.
 
+## General design
+
+- [ ] Try implementing a Prolog-driven approach to access control rules
+- [ ] Apply Smarty templating to generate PHP forms
+- [ ] Overall abstractification of backend layers to make modifications less tedious
+
 ## Authentication
 
 - [ ] Add OAuth support, for users to create accounts and log in via Facebook/Google.
@@ -14,12 +20,12 @@
 ## Frontend Design
 - [ ] Gravatar support (should be pretty easy, see https://en.gravatar.com/site/implement/images/php/)
 - [ ] Add group description field.
-- [ ] Convert all `.click()` items for dialogs into `.submit()` and add appropriate `form` elements.
+- [ ] Switch over to the onvert all `.click()` items for dialogs into `.submit()` and add appropriate `form` elements.
 - [ ] Allow user list page to filter user list by name, group membership, etc.  Paginate if user list becomes very long.
 - [ ] "Remember me" feature
 - [ ] Graph for new users/day, signins per day, etc
 - [ ] Timezone support
-- [ ] Deploy the jqueryvalidator plugin for client-side validation (as opposed to our own, clunkier validator).
+- [ ] Deploy the bootstrapvalidator plugin (https://github.com/nghuuphuoc/bootstrapvalidator) for client-side validation (as opposed to our own, clunkier validator).
 
 ## Language support
 
@@ -42,11 +48,12 @@
 - [ ] Do we really need `account/index.php` since it just redirects to the user home page anyway?  Maybe we can forward users directly from `process_login.php`.
 - [ ] Continue improving error-handling and rendering system.  Two types of errors: "immediate" and "after reload".  Do we still like the idea of having an "error stream" api (`user_alerts`)?
 - [ ] Auto-redirect to last visited page on login
-- [ ] Consolidate server-side validation into the `Validator` class
+- [ ] Consolidate server-side validation using Valitron (https://github.com/vlucas/valitron)
 
 ## Database structure
 
 - [ ] Break user table into `users` and `user_events`?
+- [ ] Make queries more generic so as to support other DB types (sqlLite, etc)
 
 ## Other ideas
 
