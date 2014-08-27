@@ -3,8 +3,9 @@
 ## General design
 
 - [ ] Try implementing a Prolog-driven approach to access control rules
-- [ ] Apply Smarty templating to generate PHP forms
+- [ ] Create templating system to generate forms and tables
 - [ ] Overall abstractification of backend layers to make modifications less tedious
+- [ ] Plugin system with menu templates
 
 ## Authentication
 
@@ -45,10 +46,10 @@
 
 ## Data flow
 
+- [ ] Consolidate server-side validation using Valitron (https://github.com/vlucas/valitron)
 - [ ] Do we really need `account/index.php` since it just redirects to the user home page anyway?  Maybe we can forward users directly from `process_login.php`.
 - [ ] Continue improving error-handling and rendering system.  Two types of errors: "immediate" and "after reload".  Do we still like the idea of having an "error stream" api (`user_alerts`)?
 - [ ] Auto-redirect to last visited page on login
-- [ ] Consolidate server-side validation using Valitron (https://github.com/vlucas/valitron)
 
 ## Database structure
 
