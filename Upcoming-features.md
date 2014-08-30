@@ -2,27 +2,28 @@
 
 ## General design
 
-- [ ] Try implementing a Prolog-driven approach to access control rules
-- [ ] Create templating system to generate forms and tables
+- [x] Plugin system with menu templates (added 0.2.1, thanks @lilfade)
+- [x] Create templating system to generate forms and tables (added 0.2.1, via [bootsole](https://github.com/alexweissman/bootsole)
 - [ ] Overall abstractification of backend layers to make modifications less tedious
-- [ ] Plugin system with menu templates
+- [ ] Try implementing a Prolog-driven approach to access control rules
 
 ## Authentication
 
-- [ ] Add OAuth support, for users to create accounts and log in via Facebook/Google.
 - [x] Admin can allow users to log in via email address instead of username (added butterflyknife)
+- [ ] Add OAuth support, for users to create accounts and log in via Facebook/Google.
 
 ## Security
 
+- [x] Eliminate temporary passwords, use reset link instead
 - [ ] Deploy CSRF tokens on all forms and add "bulletproof sessions" as per http://blog.teamtreehouse.com/how-to-create-bulletproof-sessions.
 - [ ] Admin control over session timeout
-- [x] Eliminate temporary passwords, use reset link instead
 
 ## Frontend Design
+- [x] Allow user list page to filter by column contents.  Paginate if user list becomes very long.
 - [ ] Gravatar support (should be pretty easy, see https://en.gravatar.com/site/implement/images/php/)
 - [ ] Add group description field.
-- [ ] Switch over to the onvert all `.click()` items for dialogs into `.submit()` and add appropriate `form` elements.
-- [ ] Allow user list page to filter user list by name, group membership, etc.  Paginate if user list becomes very long.
+- [ ] Switch over to the onvert all `.click()` items for dialogs into `.submit()` and add appropriate `form` elements.  Possibly switch over to the [jQuery Forms plugin](https://github.com/malsup/form/)
+- [ ] Endless scroll and server-side pagination.  Filter by group membership, other advanced criteria.
 - [ ] "Remember me" feature
 - [ ] Graph for new users/day, signins per day, etc
 - [ ] Timezone support
@@ -58,8 +59,8 @@
 
 ## Other ideas
 
-- [ ] Server-side JS?
 - [x] PM System - ( https://github.com/lilfade/UF-PMSystem )
+- [ ] Server-side JS?
 - [ ] Profile management per user
 - [ ] Online Users (shows logged in users navigating the site in the last X minutes)
 - [ ] SMTP mail system
