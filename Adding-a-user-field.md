@@ -3,7 +3,7 @@ So I've been porting the CRM system for my business over to butterflyknife, and 
     (database columns)
     form_user.php
     db_functions.php > fetchUser, fetchAllUsers, fetchGroupUsers, fetchUserAuth, addUser
-    widget-users.js (see data in table)
+    widget-users.js (see data in table)    // No longer necessary to change since we now serialize the entire form
     create_user.php
     update_user.php
     secure_functions.php > createUser, updateUserPayRate, updateUserPayType
