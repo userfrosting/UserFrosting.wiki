@@ -65,8 +65,10 @@
 
 ## Other ideas
 
-- [x] PM System - ( https://github.com/lilfade/UF-PMSystem )
+- [ ] PM System - ( https://github.com/lilfade/UF-PMSystem - Needs to be fixed )
 - [ ] Server-side JS?
 - [ ] Profile management per user
 - [ ] Online Users (shows logged in users navigating the site in the last X minutes)
 - [ ] SMTP mail system
+- [ ] Invite System
+- [ ] Database ORM System
