@@ -579,6 +579,159 @@ Cool, now UF knows how to accept the new field from the outside world.  Next, le
 
 Now that you have created the field in the database, let us see if we can make it possible for users to specify the field when they register.  To do this, we will modify `register.php`.  UserFrosting uses the [Bootsole](https://github.com/alexweissman/bootsole) templating system to render forms.  This allows you to quickly add fields without mucking around a lot with the HTML.
 
+For complete information on the different types of fields that you can add, please see the [Bootsole readme](https://github.com/alexweissman/bootsole/blob/master/README.md).  Please note that UF still uses Bootsole v0.1.1, so not all field types are currently available.  For now, let us assume we want to add a simple text field.  To do this, we must add the appropriate metadata for the new field to the `$fields` array:
+
+### Starting at line 61:
+
+<pre>
+$fields = [
+    'user_name' => [
+        'type' => 'text',
+        'label' => 'Username',
+        'validator' => [
+            'minLength' => 1,
+            'maxLength' => 25,
+            'label' => 'Username'
+        ],
+        'placeholder' => 'Please enter the user name'
+    ],
+    'display_name' => [
+        'type' => 'text',
+        'label' => 'Display Name',
+        'validator' => [
+            'minLength' => 1,
+            'maxLength' => 50,
+            'label' => 'Display name'
+        ],
+        'placeholder' => 'Please enter the display name'
+    ],          
+    'email' => [
+        'type' => 'text',
+        'label' => 'Email',
+        'icon' => 'fa fa-envelope',
+        'validator' => [
+            'minLength' => 1,
+            'maxLength' => 150,
+            'email' => true,
+            'label' => 'Email'
+        ],
+        'placeholder' => 'Email goes here'
+    ],
+    'password' => [
+        'type' => 'password',
+        'label' => 'Password',
+        'icon' => 'fa fa-key',
+        'validator' => [
+            'minLength' => 8,
+            'maxLength' => 50,
+            'label' => 'Password',
+            'passwordMatch' => 'passwordc'
+        ]        
+    ],
+    'passwordc' => [
+        'type' => 'password',
+        'label' => 'Confirm password',
+        'icon' => 'fa fa-key',
+        'validator' => [
+            'minLength' => 8,
+            'maxLength' => 50,
+            'label' => 'Password'
+        ]     
+    ],
+    'captcha' => [
+        'type' => 'text',
+        'label' => 'Confirm Security Code',
+        'icon' => 'fa fa-eye',
+        'validator' => [
+            'minLength' => 1,
+            'maxLength' => 50,
+            'label' => 'Security code'
+        ]                 
+    ],
+    <b>'city' => [
+        'type' => 'text',
+        'label' => 'City',
+        'icon' => 'fa fa-map-marker',
+        'validator' => [
+            'minLength' => 1,
+            'maxLength' => 100,
+            'label' => 'City'
+        ],
+        'placeholder' => 'Please enter the city'
+    ]</b>
+];
+</pre>
+
+Notice that we have specified that this is a text field by using the `'type' => 'text'` property, and given it the label "City".  This label will appear next to the field in the registration form.  We have also given it an icon from the FontAwesome icon catalog (http://fontawesome.io/icons/), and specified a client-side validator.  The client-side validator lets UF validate the field before the form is even submitted, in the client's browser.  This is for user convenience only!  Someone could still find a way to POST invalid data to the API page, which is why we had to validate the new field on the server side as well.
+
+We will also tell UF where to place the new field in the template.  To do this, modify the template (starting on line 129):
+```
+$template = "
+<form name='newUser' class='form-horizontal' id='newUser' role='form' action='api/create_user.php' method='post'>
+  <div class='row'>
+    <div id='display-alerts' class='col-lg-12'>
+  
+    </div>
+  </div>		
+  <div class='row'>
+    <div class='col-sm-12'>
+        {{user_name}}
+    </div>
+  </div>
+  <div class='row'>
+    <div class='col-sm-12'>
+        {{display_name}}
+    </div>
+  </div>
+  <div class='row'>
+    <div class='col-sm-12'>
+        {{email}}
+    </div>
+  </div>
+
+  <!-- New user field - city -->
+  <div class='row'>
+    <div class='col-sm-12'>
+        {{city}}
+    </div>
+  </div>
+	  
+  <div class='row'>
+    <div class='col-sm-12'>
+        {{password}}
+    </div>
+  </div>
+  <div class='row'>
+    <div class='col-sm-12'>
+        {{passwordc}}
+    </div>
+  </div>
+  <div class='row'>
+    <div class='col-sm-12'>
+        {{captcha}}
+    </div>
+  </div>
+  <div class='form-group'>
+    <div class='col-sm-12'>
+        <img src='$captcha' id='captcha'>
+    </div>
+  </div>
+  <br>
+  <div class='form-group'>
+    <div class='col-sm-12'>
+      <button type='submit' class='btn btn-success submit' value='Register'>Register</button>
+    </div>
+  </div>
+  <div class='collapse'>
+    <label>Spiderbro: Don't change me bro, I'm tryin'a catch some flies!</label>
+    <input name='spiderbro' id='spiderbro' value='http://'/>
+  </div>          
+</form>";
+```
+
+This lets you control where the field will appear in the form.  I've placed it right after the `email` field, but of course you may place it wherever you like.  The FormBuilder class will automatically use the information you specified in `$fields`, along with the template, to generate the form on the fly.
+
+Great, now your new field is added to the registration form.  Try it out by registering a new account, and ensure that the new field is correctly inserted into the database.
 
 ## Step 6: Add the field to the user management form
 
