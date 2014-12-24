@@ -458,20 +458,132 @@ function updateUserCity($user_id, $city) {
 
 Notice that we again validate the field, before updating it with the `updateUserField` function.
 
-Great!  At this point, we've finished implementing the heavy machinery for our new field.  Next, we will work our new field into the API for creating, updating, and loading users.
+Great!  At this point, we've finished implementing the heavy machinery for our new field.  Next, we will work our new field into the API for creating and updating users.
 
 ## Step 4: Add the field to the API pages
 
+The pages in `api/` are the primary access point where the frontend (tables, forms, etc) interacts with the backend (database, authorization, and validation layers).  For our new `city` field, we will need to modify `api/create_user.php` and `api/update_user.php`.  Again, modifications are in bold:
+
+### create_user.php
+
+The main lines to worry about here are approximately lines 79-137:
+<pre>
+$user_name = str_normalize($validator->requiredPostVar('user_name'));
+$display_name = trim($validator->requiredPostVar('display_name'));
+$email = str_normalize($validator->requiredPostVar('email'));
+<b>$city = str_normalize($validator->requiredPostVar('city'));</b>
+// If we're in admin mode, require title.  Otherwise, use the default title
+if ($admin == "true"){
+  $title = trim($validator->requiredPostVar('title'));
+} else {
+  $title = $new_user_title;
+}
+// Don't trim passwords
+$password = $validator->requiredPostVar('password');
+$passwordc = $validator->requiredPostVar('passwordc');
+
+// Requires admin mode and appropriate permits
+$add_groups = $validator->optionalPostVar('add_groups');
+$skip_activation = $validator->optionalPostVar('skip_activation');
+$primary_group_id = $validator->optionalPostVar('primary_group_id');
+
+// Required for non-admin mode
+$captcha = $validator->optionalPostVar('captcha');
+$spiderbro = $validator->optionalPostVar('spiderbro');
+
+// Add alerts for any failed input validation
+foreach ($validator->errors as $error){
+  addAlert("danger", $error);
+}
+
+$error_count = count($validator->errors);
+
+// Check captcha and honeypot if not in admin mode
+if ($admin != "true"){
+    if (!$captcha || md5($captcha) != $_SESSION['captcha']){
+        addAlert("danger", lang("CAPTCHA_FAIL"));
+        $error_count++;
+    }
+  
+    // Check the honeypot. 'spiderbro' is not a real field, it is hidden on the main page and must be submitted with its default value for this to be processed.
+    if ($spiderbro != "http://"){
+        error_log("Possible spam received:" . print_r($_POST, true));
+        addAlert("danger", "Aww hellllls no!");
+        $error_count++;
+    }     
+}
+
+if ($error_count == 0){
+    global $emailActivation;
+
+	// Use the global email activation setting unless we're told to skip it
+	if ($admin == "true" && $skip_activation == "true")
+	  $require_activation = false;
+	else  
+	  $require_activation = $emailActivation;
+	
+	// Try to create the new user
+	if ($new_user_id = createUser($user_name, $display_name, $email, <b>$city</b>, $title, $password, $passwordc, $require_activation, $admin)){
+
+	} else {
+		apiReturnError($ajax, ($admin == "true") ? ACCOUNT_ROOT : SITE_ROOT);
+	}
+</pre>
+
+Notice that we've declared the new field as a required POST variable.  So, we are saying that the `city` field MUST be specified when a new user is created.  You can use the `optionalPostVar` function if you want UF to automatically set the value to `null` if it is not specified.
+
+### update_user.php
+
+For updating a user, we don't want to require that the city field be specified every time.  After all, what if we just want to update some other field?  So here, we will use the `optionalPostVar` function:
+
+#### lines 41-58
+<pre>
+$validator = new Validator();
+// Required: csrf_token, user_id
+$csrf_token = $validator->requiredPostVar('csrf_token');
+$user_id = $validator->requiredNumericPostVar('user_id');
+
+$display_name = trim($validator->optionalPostVar('display_name'));
+$email = str_normalize($validator->optionalPostVar('email'));
+<b>$city = str_normalize($validator->optionalPostVar('city'));</b>
+$title = trim($validator->optionalPostVar('title'));
+
+$rm_groups = $validator->optionalPostVar('remove_groups');
+$add_groups = $validator->optionalPostVar('add_groups');
+$enabled = $validator->optionalPostVar('enabled');
+$primary_group_id = $validator->optionalPostVar('primary_group_id');
+
+// For updating passwords.  The user's current password must also be included (passwordcheck) if they are resetting their own password.
+$password = $validator->optionalPostVar('password');
+$passwordc = $validator->optionalPostVar('passwordc');
+$passwordcheck = $validator->optionalPostVar('passwordcheck');
+</pre>
+
+#### insert after line 100
+<pre>
+//Update city if specified and different from current value
+if ($city && $userdetails['city'] != $city){
+    if (!updateUserCity($user_id, $city)){
+	$error_count++;
+    } else {
+	$success_count++;
+    }
+}
+</pre>
+
+This basically tells UF to only try to update the city if it is specified, and different from the current value.
+
+Cool, now UF knows how to accept the new field from the outside world.  Next, let's start playing with the frontend code, and work our new field into the registration process as well as the backend administrative interface.
 
 ## Step 5: Add the field to the registration page
 
 Now that you have created the field in the database, let us see if we can make it possible for users to specify the field when they register.  To do this, we will modify `register.php`.  UserFrosting uses the [Bootsole](https://github.com/alexweissman/bootsole) templating system to render forms.  This allows you to quickly add fields without mucking around a lot with the HTML.
 
 
-## Step 6: Add the field to the user management page
+## Step 6: Add the field to the user management form
 
 
 
-## Step 7 (optional): Add the field to the user list table
+## Step 7 (optional): Add the field to the user management table
 
 
