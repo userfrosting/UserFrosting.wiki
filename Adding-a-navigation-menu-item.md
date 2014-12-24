@@ -38,3 +38,7 @@ Once you add the new menu item, you will want it to be highlighted when you load
         ?>
 ```
 Notice that parameter `"dashboard"` in `echo renderMenu("dashboard");` is the `class-name` specified for the dashboard menu item in the `nav` table.
+
+## Access control
+
+After you create a new page, be sure to grant access to the new page by logging in as the root user, and going to "Site Settings->Authorization->Page-level authorization".  You should see your new page listed.  Check the "private" box to make this page visible only to logged-in users.  Then, check the appropriate boxes for the groups you want to permit access of this page.
