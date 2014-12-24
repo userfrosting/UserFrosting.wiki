@@ -847,4 +847,60 @@ This tells us that, when the javascript function `userForm` is called, that it s
 
 ## Step 7 (optional): Add the field to the user management table
 
+You may also want to see the user's city in the table on the 'Users' page.  If so, we will need to modify the `forms/table_users.php` page.  UF uses the `TableBuilder` templating class to build tables.  The data and templating information for tables is specified in the `columns` variable:
+```
+$v->setDefault('columns',
+    [
+    'user_info' =>  [
+        'label' => 'User/Info',
+        'sort' => 'asc',
+        'sorter' => 'metatext',
+        'sort_field' => 'user_name',
+        'template' => "
+            <div class='h4'>
+                <a href='user_details.php?id={{user_id}}'>{{display_name}} ({{user_name}})</a>
+            </div>
+            <div>
+                <i>{{title}}</i>
+            </div>
+            <div>
+                <i class='fa fa-envelope'></i> <a href='mailto:{{email}}'>{{email}}</a>
+            </div>"
+    ],
+    'user_since' => [
+        'label' => 'Registered Since',
+        'sorter' => 'metanum',
+        'sort_field' => 'sign_up_stamp',
+        'template' => "
+            {{sign_up_day}}<br>
+            {{sign_up_date}} {{sign_up_time}}"
+    ],
+    'user_sign_in' => [
+        'label' => 'Last Sign-in',
+        'sorter' => 'metanum',
+        'sort_field' => 'last_sign_in_stamp',
+        'template' => "
+            {{last_sign_in_day}}<br>
+            {{last_sign_in_date}} {{last_sign_in_time}}",
+        'empty_field' => 'last_sign_in_stamp',
+        'empty_value' => '0',
+        'empty_template' => "<i>Brand new</i>"            
+    ]
+    
+]);
+```
+We can either add the city to an existing column in the table, such as the `user_info` column, by using an appropriately named placeholder in the `template` field of that column: `{{city}}`.  This will tell UF to insert the `city` field in this column.
 
+Alternatively, we can specify a new column:
+```
+    'city' => [
+        'label' => 'City',
+        'template' => "
+            {{city}}"     
+    ],
+```
+This will tell UF to print the city in its own column, with the header labeled as "City".  You can specify other attributes for the column, please see the [Bootsole readme](https://github.com/alexweissman/bootsole/blob/master/README.md#usage) for more details.
+
+## Conclusion
+
+We have demonstrated how to add a new field for users.  At the moment it is a long process, but we hope to create a simple, schema-driven solution in future versions of UF.  In the mean time, this is a good place for you to start learning how the various components of UF work and interact with each other.  Enjoy!
