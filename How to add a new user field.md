@@ -14,6 +14,7 @@ For other SQL clients, please consult their documentation on altering the struct
 
 ## Step 3: Add the field to the CRUD functions
 
+Next, we need to tell UF how to interact with this new database column.  There are four basic types of interactions, known as **CRUD** - **C**reate, **R**ead, **U**pdate, **D**elete.  There are of course, other ways to operate on database information as well, but these are the simplest and most common operations.  To do this, we will modify the file `models/db_functions.php`.
 
 
 ## Step 4: Add the field to the API pages
