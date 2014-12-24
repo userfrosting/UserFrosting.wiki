@@ -4,13 +4,11 @@ The most common question we get on the UserFrosting issues page is "how can I ad
 ## Step 1: Add a new column to the `users` table
 First, you will need to add a new column to the `users` table.  If you are using phpmyadmin, this is done by going to *(your database name here)*->uf_users->structure, and clicking "Go" at the bottom:
 
-
-
-
+![phpmyadmin - adding a new column](https://github.com/alexweissman/UserFrosting/blob/master/screenshots/demo-add-field-db.png)
 
 It will then allow you to add a new field.  Let us suppose we want a simple text field with the name `city`.  We will make this a variable of type `varchar`, which is essentially a string variable, with a maximum length of 100.  You may, of course, create `int`, `date`, and other types of variables as well.  Give the field a default value - "Springfield", and click "Save":
 
-
+![phpmyadmin - example new field](https://github.com/alexweissman/UserFrosting/blob/master/screenshots/demo-example-new-field-db.png)
 
 For other SQL clients, please consult their documentation on altering the structure of a table.  You can also add new columns by directly running a SQL command, please see the MySQL documentation for details.
 
