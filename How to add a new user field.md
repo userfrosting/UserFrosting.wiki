@@ -295,9 +295,170 @@ function fetchGroupUsers($group_id) {
 }
 </pre>
 
+### Update and Delete
+
+Userfrosting uses the generic functions `updateUserField` and `deleteUser` to perform update and delete operations.  So, we don't need to modify any code for that.
 
 ## Step 3: Add the field to the secure functions
 
+UserFrosting uses a separate functional layer to control authorization.  The functions in `db_functions.php` allow you to perform basic DB operations, but by themselves, they do not control **who** is allowed to perform those operations.  To provide access control, we must modify the functions in `models/secure_functions.php`.  In this case, we only need to modify the `createUser` function, and add a new function to update your new field.  Please find the `createUser` function and make the following modifications (in bold):
+
+### createUser
+
+<pre>
+function createUser($user_name, $display_name, $email, <b>$city</b>, $title, $password, $passwordc, $require_activation, $admin) {
+    // if we're in admin mode, then the user must be logged in and have appropriate permissions
+    if ($admin == "true"){
+        // This block automatically checks this action against the permissions database before running.
+        if (!checkActionPermissionSelf(__FUNCTION__, func_get_args())) {
+            addAlert("danger", "Sorry, you do not have permission to access this resource.");
+            return false;
+        }
+    }
+
+    $error_count = 0;
+
+    // Check values
+    if(minMaxRange(1,25,$user_name))
+    {
+        addAlert("danger", lang("ACCOUNT_USER_CHAR_LIMIT",array(1,25)));
+        $error_count++;
+    }
+    if(!ctype_alnum($user_name)){
+        addAlert("danger", lang("ACCOUNT_USER_INVALID_CHARACTERS"));
+        $error_count++;
+    }
+    if(minMaxRange(1,50,$display_name))
+    {
+        addAlert("danger", lang("ACCOUNT_DISPLAY_CHAR_LIMIT",array(1,50)));
+        $error_count++;
+    }
+    if(!isValidName($display_name)){
+        addAlert("danger", lang("ACCOUNT_DISPLAY_INVALID_CHARACTERS"));
+        $error_count++;
+    }
+    if(!isValidEmail($email))
+    {
+        addAlert("danger", lang("ACCOUNT_INVALID_EMAIL"));
+        $error_count++;
+    }
+    <b>if(minMaxRange(1,100,$city))
+    {
+        addAlert("danger", "City must be between 1 and 100 characters long!");
+        $error_count++;
+    }
+    </b>
+    if(minMaxRange(1,150,$title)) {
+        addAlert("danger", lang("ACCOUNT_TITLE_CHAR_LIMIT",array(1,150)));
+        $error_count++;
+    }
+    if(minMaxRange(8,50,$password) && minMaxRange(8,50,$passwordc))
+    {
+        addAlert("danger", lang("ACCOUNT_PASS_CHAR_LIMIT",array(8,50)));
+        $error_count++;
+    }
+    else if($password != $passwordc)
+    {
+        addAlert("danger", lang("ACCOUNT_PASS_MISMATCH"));
+        $error_count++;
+    }
+
+    if(usernameExists($user_name)) {
+        addAlert("danger", lang("ACCOUNT_USERNAME_IN_USE",array($user_name)));
+        $error_count++;
+    }
+    if(displayNameExists($display_name)) {
+        addAlert("danger", lang("ACCOUNT_DISPLAYNAME_IN_USE",array($display_name)));
+        $error_count++;
+    }
+    if(emailExists($email)) {
+        addAlert("danger", lang("ACCOUNT_EMAIL_IN_USE",array($email)));
+        $error_count++;
+    }
+
+    //Construct a secure hash for the plain text password
+    $password_hash = passwordHashUF($password);
+    if ($password_hash === null){
+        addAlert("danger", lang("PASSWORD_HASH_FAILED"));
+        $error_count++;        
+    }
+    
+    // Exit on any invalid parameters
+    if($error_count != 0)
+        return false;
+    
+
+    //Construct a unique activation token (even if activation is not required)
+    $activation_token = generateActivationToken();
+    $active = 1;
+
+    //Do we need to require that the user activate their account first?
+    if($require_activation) {
+
+        //User must activate their account first
+        $active = 0;
+
+        $mailSender = new userCakeMail();
+
+        //Build the activation message
+        $activation_message = lang("ACCOUNT_ACTIVATION_MESSAGE",array(SITE_ROOT . "api/", $activation_token));
+
+        //Define more if you want to build larger structures
+        $hooks = array(
+            "searchStrs" => array("#ACTIVATION-MESSAGE","#ACTIVATION-KEY","#USERNAME#"),
+            "subjectStrs" => array($activation_message,$activation_token,$display_name)
+        );
+
+        /* Build the template - Optional, you can just use the sendMail function
+        Instead to pass a message. */
+        // If there is a mail failure, fatal error
+        if(!$mailSender->newTemplateMsg("new-registration.txt",$hooks)) {
+            addAlert("danger", lang("MAIL_ERROR"));
+            return false;
+        } else {
+            //Send the mail. Specify users email here and subject.
+            //SendMail can have a third paremeter for message if you do not wish to build a template.
+            if(!$mailSender->sendMail($email, "Please activate your account")) {
+                addAlert("danger", lang("MAIL_ERROR"));
+                return false;
+            }
+        }
+    }
+
+    // Insert the user into the database and return the new user's id
+    return addUser($user_name, $display_name, $title, $password_hash, $email, $active, $activation_token, <b>$city</b>);
+}
+</pre>
+
+Notice that we first add the new field as a parameter to `createUser`, then create a validation check, then finally pass the new field into the `addUser` CRUD function at the bottom.  The validation we have provided is just an example - you can make other rules such as checking that the city is in a list of pre-approved cities, etc.  Validation functions are currently found in `models/funcs.php`.
+
+Next, we will create an update function for the new field.  This will allow you to provide fine-grained control over who is allowed to modify this particular field.  In `secure_functions.php`, create a new function, `updateUserCity`:
+<pre>
+function updateUserCity($user_id, $city) {
+    // This block automatically checks this action against the permissions database before running.
+    if (!checkActionPermissionSelf(__FUNCTION__, func_get_args())) {
+        addAlert("danger", "Sorry, you do not have permission to access this resource.");
+        return false;
+    }
+
+    //Validate city
+    if(minMaxRange(1,100,$city)) {
+        addAlert("danger", "City must be between 1 and 100 characters long!");
+        return false;
+    }
+
+    if (updateUserField($user_id, 'city', $city)){
+        addAlert("success", "City updated successfully.");
+        return true;
+    } else {
+        return false;
+    }
+}
+</pre>
+
+Notice that we again validate the field, before updating it with the `updateUserField` function.
+
+Great!  At this point, we've finished implementing the heavy machinery for our new field.  Next, we will work our new field into the API for creating, updating, and loading users.
 
 ## Step 4: Add the field to the API pages
 
