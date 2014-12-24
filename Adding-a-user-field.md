@@ -1,27 +1,18 @@
-So I've been porting the CRM system for my business over to butterflyknife, and I'm trying to take notes as I go. I started by adding two new fields for users, pay_rate and pay_type. To do this, I had to change the following files/functions:
+The most common question we get on the UserFrosting issues page is "how can I add another user field?"  For this tutorial, we will assume that you simply want to create a new field for users that will show up on the registration page, and that can be made visible to administrators when they view the users' details.  Please make sure you understand how this basic process works before attempting to make more complicated extensions.
 
-    (database columns)
-    form_user.php
-    db_functions.php > fetchUser, fetchAllUsers, fetchGroupUsers, fetchUserAuth, addUser
-    widget-users.js (see data in table)    // No longer necessary to change since we now serialize the entire form
-    create_user.php
-    update_user.php
-    secure_functions.php > createUser, updateUserPayRate, updateUserPayType
-    en.php (error messages)
+First, you will need to add a new column to the `users` table.  If you are using phpmyadmin, this is done by going to <database>->uf_users->structure, and clicking "Go" at the bottom:
 
-I had to change code in at least 13 different places to fully implement the new fields, and it took me about an hour. However, keep in mind that this covers the full nine yards, with rendering the fields on forms, validating data on both client- and server- sides, controlling access, etc.
 
-I noticed that most of the code I had to add fell into one of four categories:
 
-    rendering data in tables, forms, etc
-    passing data from one function to another
-    validating data
-    inserting/loading data to/from DB
 
-### Current status
 
-The `FormBuilder` and `TableBuilder` classes make it tremendously easier to implement the rendering.  However, we still need to tackle the DB and validation layers.
+It will then allow you to add a new field.  Let us suppose we want a simple text field with the name `city`.  We will make this a variable of type `varchar`, which is essentially a string variable, with a maximum length of 100.  You may, of course, create `int`, `date`, and other types of variables as well.  Give the field a default value - "Springfield", and click "Save":
 
-### Future Goals
 
-I'm thinking that we could at least reduce the coding burden by abstracting user management a bit, perhaps by coming up with more generic functions for the basic tasks of DB, validation, and rendering. Then we could separate out the specifics of the fields, perhaps an XML document. We could imagine the ideal scenario, where a developer simply adds the columns to the DB, and then adds information about those columns to the XML document.
+
+For other SQL clients, please consult their documentation on altering the structure of a table.  You can also add new columns by directly running a SQL command, please see the MySQL documentation for details.
+
+
+
+Now that you have created the field in the database, let us see if we can make it possible for users to specify the field when they register.  To do this, we will modify `register.php`.  UserFrosting uses the [Bootsole](https://github.com/alexweissman/bootsole) templating system to render forms.  This allows you to quickly add fields without mucking around a lot with the HTML.
+
