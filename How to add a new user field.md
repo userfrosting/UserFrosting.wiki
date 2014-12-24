@@ -14,7 +14,86 @@ For other SQL clients, please consult their documentation on altering the struct
 
 ## Step 3: Add the field to the CRUD functions
 
-Next, we need to tell UF how to interact with this new database column.  There are four basic types of interactions, known as **CRUD** - **C**reate, **R**ead, **U**pdate, **D**elete.  There are of course, other ways to operate on database information as well, but these are the simplest and most common operations.  To do this, we will modify the file `models/db_functions.php`.
+Next, we need to tell UF how to interact with this new database column.  There are four basic types of interactions, known as **CRUD** - **C**reate, **R**ead, **U**pdate, **D**elete.  There are of course, other ways to operate on database information as well, but these are the simplest and most common operations.  To do this, we will modify the file `models/db_functions.php`.  In future iterations of UserFrosting, we hope to make this functionality automatic when you add a new column to the database, but for now it must be done manually.
+
+### Create
+
+First, let's tell UF how to insert the new field into the database when a new user is created.  This is done in the function `addUser` (please find this in your `db_functions.php`).  You'll want to add your new field as a parameter, and then add it to the query.  The changes you need to make are in **bold**:
+<pre>
+// Add a user to the database
+function addUser($user_name, $display_name, $title, $password, $email, $active, $activation_token, <b>$city</b>){
+    try {
+        global $db_table_prefix;
+        
+        $db = pdoConnect();
+            
+        $query = "INSERT INTO ".$db_table_prefix."users (
+            user_name,
+            display_name,
+            password,
+            email,
+            activation_token,
+            <b>city</b>,
+            last_activation_request,
+            lost_password_request,
+            lost_password_timestamp,
+            active,
+            title,
+            sign_up_stamp,
+            last_sign_in_stamp
+            )
+            VALUES (
+            :user_name,
+            :display_name,
+            :password,
+            :email,
+            :activation_token,
+            <b>:city</b>,
+            '".time()."',
+            '0',
+            '".time()."',
+            :active,
+            :title,
+            '".time()."',
+            '0'
+            )";
+    
+        $sqlVars = array(
+            ':user_name' => $user_name,
+            ':display_name' => $display_name,
+            ':title' => $title,
+            ':password' => $password,
+            ':email' => $email,
+            ':active' => $active,
+            ':activation_token' => $activation_token,
+            <b>':city' => $city</b>
+        );
+    
+        $stmt = $db->prepare($query);
+    
+        if (!$stmt->execute($sqlVars)){
+            // Error: column does not exist
+            return false;
+        }
+        
+        $inserted_id = $db->lastInsertId();
+        
+        $stmt = null;
+    
+        return $inserted_id;
+
+    } catch (PDOException $e) {
+      addAlert("danger", "Oops, looks like our database encountered an error.");
+      error_log("Error in " . $e->getFile() . " on line " . $e->getLine() . ": " . $e->getMessage());
+      return false;
+    } catch (ErrorException $e) {
+      addAlert("danger", "Oops, looks like our server might have goofed.  If you're an admin, please check the PHP error logs.");
+      return false;
+    }
+}
+</pre>
+
+Make sure you check for correct usage of commas, etc.  Notice that we use a placeholder in the query, and then use PDO to prepare the query with the `$sqlVars` array.  It is **extremely** important to do this, instead of directly interpolating the variables in the query.  Interpolating variables directly in your query leaves you open to [SQL injection attacks](http://www.userfrosting.com/security.html#sql-inject).
 
 
 ## Step 4: Add the field to the API pages
