@@ -735,7 +735,115 @@ Great, now your new field is added to the registration form.  Try it out by regi
 
 ## Step 6: Add the field to the user management form
 
+That does it for the registration page, but what about managing the field on the backend?  To do this, we will modify the file `forms/form_user.php`.  Like `register.php`, this page uses the `FormBuilder` templating system.  We will basically make the same modifications, except this time we will add a `display` attribute to the field, with the value `disabled`:
 
+<pre>
+'city' => [
+        'type' => 'text',
+        'label' => 'City',
+        'icon' => 'fa fa-map-marker',
+        <b>'display' => 'disabled',</b>
+        'validator' => [
+            'minLength' => 1,
+            'maxLength' => 100,
+            'label' => 'City'
+        ],
+        'placeholder' => 'Please enter the city'
+    ]
+</pre>
+
+We also need to add the field to the template, starting on line 294:
+```
+$template .= "
+<div class='dialog-alert'>
+</div>
+<div class='row'>
+    <div class='col-sm-6'>
+        {{user_name}}
+    </div>
+    <div class='col-sm-6'>
+        {{display_name}}
+    </div>    
+</div>
+<div class='row'>
+    <div class='col-sm-6'>
+        {{email}}
+    </div>
+    <div class='col-sm-6'>
+        {{title}}
+    </div>    
+</div>
+
+<!-- new field -->
+<div class='row'>
+    <div class='col-sm-12'>
+        {{city}}
+    </div>    
+</div>
+
+<div class='row'>
+    <div class='col-sm-6'>
+        {{last_sign_in_stamp}}
+    </div>
+    <div class='col-sm-6'>
+        {{sign_up_stamp}}
+    </div>    
+</div>
+<div class='row'>
+    <div class='col-sm-6'>
+        {{password}}
+        {{passwordc}}
+    </div>";
+```
+
+Again, you can style the field as you see fit.
+
+These are just the default settings for the field, and by default we want the user form to be read-only.  Thus, we use the `'display' => 'disabled'` attribute.  This means that the field will be read-only unless specified otherwise, such as when it is loaded in `account/user_details.php`.  However, we still want to be able to modify the field when we click 'Edit user', so we will need to override this default value when we open the form in editable mode.  To do this, we will modify `js/widget-users.js`:
+
+### Starting on line 126 of widget-user.js:
+
+<pre>
+var data = {
+    box_id: box_id,
+    render_mode: 'modal',
+    ajaxMode: "true",
+    fields: {
+        'user_name' : {
+            'display' : 'show'
+        },
+        'display_name' : {
+            'display' : 'show'
+        },
+        'email' : {
+            'display' : 'show'
+        },
+        <b>'city' : {
+            'display' : 'show'
+        },</b>
+        'title' : {
+            'display' : 'show'
+        },			
+        'last_sign_in_stamp' : {
+            'display': 'disabled',
+            'preprocess' : 'formatSignInDate'
+        },
+        'sign_up_stamp' : {
+            'display': 'disabled',
+            'preprocess' : 'formatSignInDate'
+        },
+        'password' : {
+            'display' : 'show'
+        },
+        'passwordc' : {
+            'display' : 'show'
+        },
+        'groups' : {
+            'display' : 'show'
+        }
+    },
+</pre>
+
+This tells us that, when the javascript function `userForm` is called, that it should render the `city` field in editable mode.  Ok, you should now be able to see/modify the field from the admin side!
 
 ## Step 7 (optional): Add the field to the user management table
 
