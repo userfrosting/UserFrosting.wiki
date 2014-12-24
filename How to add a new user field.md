@@ -458,6 +458,8 @@ function updateUserCity($user_id, $city) {
 
 Notice that we again validate the field, before updating it with the `updateUserField` function.
 
+You will probably also want to grant certain users/groups the ability to run this new function.  To do this, please log in as the root user, and go to "Site Settings -> Authorization".  There, you can grant access to the new `updateUserCity` function to individual users, or entire groups.
+
 Great!  At this point, we've finished implementing the heavy machinery for our new field.  Next, we will work our new field into the API for creating and updating users.
 
 ## Step 4: Add the field to the API pages
