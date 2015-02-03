@@ -42,3 +42,5 @@ Notice that parameter `"dashboard"` in `echo renderMenu("dashboard");` is the `c
 ## Access control
 
 After you create a new page, be sure to grant access to the new page by logging in as the root user, and going to "Site Settings->Authorization->Page-level authorization".  You should see your new page listed.  Check the "private" box to make this page visible only to logged-in users.  Then, check the appropriate boxes for the groups you want to permit access of this page.
+
+If you do not see your new page listed at this point, check that it is in one of the directories in the `filelist` table.
