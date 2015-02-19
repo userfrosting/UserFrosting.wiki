@@ -23,6 +23,7 @@
 - [x] Eliminate temporary passwords, use reset link instead
 - [ ] Deploy CSRF tokens on all forms and add "bulletproof sessions" as per http://blog.teamtreehouse.com/how-to-create-bulletproof-sessions.
 - [ ] Admin control over session timeout
+- [ ] Add rate limiting on register/login attempts, and password hash compare against known weak passwords [#224](https://github.com/alexweissman/UserFrosting/issues/224)
 
 ## Frontend Design
 - [x] Allow user list page to filter by column contents.  Paginate if user list becomes very long.
