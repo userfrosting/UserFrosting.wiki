@@ -10,7 +10,7 @@
 - [x] Plugin system with menu templates (added 0.2.1, thanks @lilfade)
 - [x] Create templating system to generate forms and tables (added 0.2.1, via [bootsole](https://github.com/alexweissman/bootsole)
 - [ ] Overall abstractification of backend layers to make modifications less tedious
-- [ ] Try implementing a Prolog-driven approach to access control rules
+- [ ] Try implementing a Prolog-driven approach to access control rules?
 
 ## Authentication
 
