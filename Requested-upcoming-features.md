@@ -40,7 +40,7 @@
 - [ ] Standardize all site messages using the `lang` function
 - [ ] Add more languages
 
-## Data management
+## Admin tools
 
 - [ ] Full directory/subdirectory management tool for pages.
 - [ ] Add ability for admins to add/remove user account fields, without having to modify code.
@@ -49,7 +49,9 @@
 - [ ] Add ability for admins to bulk add/remove users from groups.
 - [ ] Add ability to easily copy auth rules from one group to another.
 - [ ] Expand authorization feature to control other types of resources besides actions (e.g. links, templates, images, etc).
-- [ ] Persistent DB connection?
+- [ ] Log in as another user (#197).
+
+
 
 ## Data flow
 
@@ -61,7 +63,8 @@
 ## Database structure
 
 - [ ] Break user table into `users` and `user_events`?
-- [ ] Make queries more generic so as to support other DB types (sqlLite, etc)
+- [ ] Use an ORM so as to support other DB types (sqlLite, etc)
+- [ ] Persistent DB connection?
 
 ## Other ideas
 
