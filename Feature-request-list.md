@@ -16,6 +16,7 @@
 
 - [x] Admin can allow users to log in via email address instead of username (added butterflyknife)
 - [ ] Add OAuth support, for users to create accounts and log in via Facebook/Google.
+- [ ] Prompt user to change password on first login [#236](https://github.com/alexweissman/UserFrosting/issues/236)
 
 ## Security
 
