@@ -49,7 +49,7 @@
 - [ ] Add ability for admins to bulk add/remove users from groups.
 - [ ] Add ability to easily copy auth rules from one group to another.
 - [ ] Expand authorization feature to control other types of resources besides actions (e.g. links, templates, images, etc).
-- [ ] Log in as another user (#197).
+- [ ] Log in as another user [#197](https://github.com/alexweissman/UserFrosting/issues/197).
 
 
 
