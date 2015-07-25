@@ -12,5 +12,5 @@ The lifecycle of the UserFrosting application extends the standard lifecycle of 
 10. **`slim.before` hook is called**
 11. Set current user to logged in user, if one is available (`middleware/usersession/UserSession.php`)
 12. Setup logged-in user environment (`UserFrosting.php`)
-13. Setup Twig global variables and functions based on user info (`initialize.php`)
+13. Setup Twig global variables and functions based on user info (hooked into `slim.before` from `initialize.php`)
 14. **Slim routes the request**
