@@ -71,4 +71,4 @@
 - [ ] Profile management per user
 - [ ] Online Users (shows logged in users navigating the site in the last X minutes)
 - [ ] SMTP mail system
-- [ ] Invite System
+- [ ] Invite System #151
