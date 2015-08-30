@@ -61,6 +61,7 @@
 ## Database structure
 
 - [ ] Break user table into `users` and `user_events`?
+- [ ] Detect edit conflicts - concurrent update/delete management
 - ~~Use an ORM so as to support other DB types (sqlLite, etc)~~ Decided against - too slow and cumbersome.  But it is easy to extend the Model for other databases.
 - ~~Persistent DB connection?~~ Bad idea b/c connections can be externally closed
 
@@ -71,4 +72,4 @@
 - [ ] Profile management per user
 - [ ] Online Users (shows logged in users navigating the site in the last X minutes)
 - [ ] SMTP mail system
-- [ ] Invite System #151
+- [ ] Invite System [#151](https://github.com/alexweissman/UserFrosting/issues/151)
