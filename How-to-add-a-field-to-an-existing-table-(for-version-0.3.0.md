@@ -2,7 +2,7 @@ You've installed User Frosting and now you want to add a field to an existing ta
 
 ###Let's add a description to groups table###
 
-1) Using phpmyadmin add new column at the end of the uf_group table, call it "description"
+1) Using phpmyadmin **add new column** at the end of the uf_group table, call it "description"
 
 2) go the the file group-update.json and add the validator for the new column:
 
