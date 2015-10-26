@@ -4,7 +4,7 @@ You've installed User Frosting and now you want to add a field to an existing ta
 
 1) Using phpmyadmin **add new column** at the end of the uf_group table, call it "description"
 
-2) go the the file group-update.json and add the validator for the new column:
+2) go the the file **group-update.json** and add the validator for the new column:
 
  "description" : {
         "validators" : {
@@ -15,7 +15,7 @@ You've installed User Frosting and now you want to add a field to an existing ta
         }
     },
 
-3) go to the file group-info-form.html and add this to the form so that you can edit the content of the field from UserFrosting settings:
+3) go to the file **group-info-form.html** and add this to the form so that you can edit the content of the field from UserFrosting settings:
 
       {% if 'description' not in fields.hidden %}        
         <div class="col-sm-6">
@@ -29,7 +29,7 @@ You've installed User Frosting and now you want to add a field to an existing ta
         </div>
         {% endif %}
 
-4) go to initialize.php and look for the row where $table_group lists the column names and add "description" to it like this:
+4) go to **initialize.php** and look for the row where $table_group lists the column names and add "description" to it like this:
 
 $table_group = new \UserFrosting\DatabaseTable($app->config('db')['db_prefix'] . "group", [
     "name",
@@ -42,7 +42,7 @@ $table_group = new \UserFrosting\DatabaseTable($app->config('db')['db_prefix'] .
     "description"
 ]);
 
-5) That's it.... now if you want to render the description of the primary group that the user belongs to using twig you can just use:
+5) That's it.... now if you want to **render the description** of the primary group that the user belongs to using twig you can just use:
 
 {{ user.primary_group.name }}
 {{ user.primary_group.description }}
