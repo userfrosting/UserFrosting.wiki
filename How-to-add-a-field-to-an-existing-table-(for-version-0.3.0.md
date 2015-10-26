@@ -15,7 +15,7 @@ You've installed User Frosting and now you want to add a field to an existing ta
         }
     },
 
-3) go to the file group-info-form.html and add this to the form so that you can edit the content of the field:
+3) go to the file group-info-form.html and add this to the form so that you can edit the content of the field from UserFrosting settings:
 
       {% if 'description' not in fields.hidden %}        
         <div class="col-sm-6">
