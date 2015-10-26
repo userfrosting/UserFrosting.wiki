@@ -1,6 +1,6 @@
 You've installed User Frosting and now you want to add a field to an existing table? here is how:
 
-#Let's add a description to groups table#
+###Let's add a description to groups table###
 
 1) Using phpmyadmin add new column at the end of the uf_group table, call it "description"
 
