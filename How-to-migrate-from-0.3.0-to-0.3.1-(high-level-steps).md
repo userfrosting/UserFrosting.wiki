@@ -17,7 +17,9 @@ You had your project allready going on 0.3.0 and now you want to install 0.3.1 a
 
 5)create a new user called **ctd** crash test dummy, keep it in the users group but also assign it to the **test migration users** group, make that one it's primary (click the home icon) group.
 
-6) go to your 0.3.1 index.php and update all your routes... if you're following along as an example for this wiki then just change '/zerg/?' to '/newboard/?' and change $app->render('users/zerg.twig')  to $app->render('**memorable**/common/dashboard.html')
+6) go to your 0.3.1 index.php and update all your routes... 
+
+.... or if you're following along as an example for this wiki then just change '/zerg/?' to '/newboard/?' and change $app->render('users/zerg.twig')  to $app->render('**memorable**/common/dashboard.html')
 
 6.1)*read below
 
