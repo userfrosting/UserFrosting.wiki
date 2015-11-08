@@ -15,6 +15,7 @@
 
 ## Version 0.2.2 and earlier
 
+- [Change log for 0.2.x and earlier](0.2.x-only-Change-Log)
 - [Getting started with UserFrosting](0.2.0-only-Getting-Started-with-UserFrosting)
 - [Planning for 0.2.2 release](0.2.2-release-planning)
 - [Accessing user fields](0.2.2-and-earlier---Accessing-user-data)
