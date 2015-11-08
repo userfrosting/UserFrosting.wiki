@@ -1,3 +1,6 @@
+This document is obsolete as of October 28, 2015.
+***
+
 Third-party components allow us to avoid reinventing the wheel by providing reliable, mature solutions to some of the challenges in implementing UF.  However, we want to make sure that any libraries we use follow our philosophy of making UF ready to go out of the box, and easy for novice PHP developers to modify for their projects.  Furthermore, third-party libraries should be:
 
 - Open source, and preferably hosted on GitHub,
