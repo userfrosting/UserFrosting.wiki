@@ -23,7 +23,7 @@ You had your project allready going on 0.3.0 and now you want to install 0.3.1 a
 
 6.1)*read below
 
-###An that's it, you now get a sense on high level steps to migrate.
+###And that's it, you now get a sense on high level steps to migrate.
 
 ---
 
