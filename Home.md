@@ -4,7 +4,6 @@
 
 - [Migrating from 0.3.0 to 0.3.1](How-to-migrate-from-0.3.0-to-0.3.1-(high-level-steps)) (by @leanpanda)
 - [How to add a login username password field to the home page](How-to-add-a-login-username-password-field-to-the-home-page-(version-0.3.1)) (by @leanpanda)
-- 
 
 ## Version 0.3.0
 
