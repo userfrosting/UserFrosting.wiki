@@ -4,9 +4,20 @@
 
 - [Migrating from 0.3.0 to 0.3.1](How-to-migrate-from-0.3.0-to-0.3.1-(high-level-steps)) (by @leanpanda)
 - [How to add a login username password field to the home page](How-to-add-a-login-username-password-field-to-the-home-page-(version-0.3.1)) (by @leanpanda)
+- [Additional troubleshooting](Troubleshooting-UserFrosting)
+- [Useful helper functions for HandlebarsJS](Useful-helpers-for-HandlebarsJS)
 
 ## Version 0.3.0
 
 - [Adding a new field to an existing table](How-to-add-a-field-to-an-existing-table-(for-version-0.3.0)) (by @leanpanda)
 - [Application Lifecycle](UserFrosting-Application-Lifecycle)
 - [Planning documents for 0.3.0](Planning-for-v0.3.x)
+
+## Version 0.2.2 and earlier
+
+- [Getting started with UserFrosting](0.2.0-only-Getting-Started-with-UserFrosting)
+- [Planning for 0.2.2 release](0.2.2-release-planning)
+- [Accessing user fields](0.2.2-and-earlier---Accessing-user-data)
+- [Adding a navigation menu item](0.2.2-only---Adding-a-navigation-menu-item)
+- [Adding a new user field](0.2.2-only---How-to-add-a-new-user-field)
+- [Authorization and access control](0.2.2-only-Authorization-access-control)
