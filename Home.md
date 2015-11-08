@@ -9,3 +9,4 @@
 
 - [Adding a new field to an existing table](How-to-add-a-field-to-an-existing-table-(for-version-0.3.0)) (by @leanpanda)
 - [Application Lifecycle](UserFrosting-Application-Lifecycle)
+- [Planning documents for 0.3.0](Planning-for-v0.3.x)
