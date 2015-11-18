@@ -1,6 +1,7 @@
 You had your project allready going on 0.3.0 and now you want to install 0.3.1 and move your project there? Where is everything? What happened
 
-#Here are some high level steps, YMMV so feel free to edit this wiki:
+**To migrate your database:**
+Please use the upgrade script, available at https://github.com/userfrosting/Upgrade (courtesy of @Netrilix).
 
 ###You get an error message when you run after install?
 1) edit config-userfrosting-example.php and rename to config-userfrosting.php, also edit initialize.php as needed.
