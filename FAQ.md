@@ -25,6 +25,9 @@ $twig->addFilter(new \Twig_SimpleFilter('fancy_quoted', function ($input) {
 ```
 This filter just adds quotes around your text, `{{ "Here is my whole quote" | fancy_quoted }}` => `“Here is my whole quote”`
 
+### Q: I hear logins should never take place over http, but always https. How can I do this with UF?
+A: Use a service that provides ssl certificates for an https connection. They are free nowadays with letsencrypt, cloudflare, and other providers.
+
 ## Code Tips and Tricks
 
 ### Q: How do I enable Twig's dump() function?
