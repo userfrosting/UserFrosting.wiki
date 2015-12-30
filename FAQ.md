@@ -15,7 +15,7 @@ A: These files contain the "View" for your site. All of your HTML sits in these 
 A: You don't. UserFrosting is based on and requires that you follow the Model-View-Controller format. Anything you need to do with PHP is probably best suited for your controller or model, not the view. In the controller you will generate the necessary variables for your twig template to render.
 
 ### Q: But I just want a little bit of php to format some text!
-A: Okay, there might already be [an extension to do what you need](http://twig.sensiolabs.org/doc/extensions/index.html#extensions-install). If there isn't a twig extension for what you need, you can write your own filter like so (this would sit in the setupTwig() function within `/models/UserFrosting.php`:
+A: Okay, there might already be [an extension to do what you need](http://twig.sensiolabs.org/doc/extensions/index.html#extensions-install). If there isn't a twig extension for what you need, you can write your own filter like so (this would sit in the setupTwig() function within `/models/UserFrosting.php`):
 ```
 $twig = $app->view()->getEnvironment();
 
@@ -55,7 +55,7 @@ function ufFormSubmit(formElement, validators, msgElement, successCallback, msgC
 
 A great and very simple example of this function in use is on the [Login page.](https://github.com/userfrosting/UserFrosting/blob/master/userfrosting/templates/themes/default/account/login.twig#L56-L64)
 
-**Q: I'm using the ufFormSubmit function but it's still now working. What now?**
+**Q: I'm using the ufFormSubmit function but it's still not working. What now?**
 
 A: There are two things to check at this point. Go to the page in your browser where the form should be and view the source. Go to the lines where ufFormSubmit sits and check that the validators and any other server-generated content rendered correctly. At the same time, you'll want to check your browser's console for any javascript errors. If there are other javascript errors on the page you may not be able to use ufFormSubmit even if your implementation is correct. If that's the case, you'll need to resolve those other javascript errors first.
 
