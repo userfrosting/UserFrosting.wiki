@@ -55,7 +55,14 @@ function ufFormSubmit(formElement, validators, msgElement, successCallback, msgC
 
 A great and very simple example of this function in use is on the [Login page.](https://github.com/userfrosting/UserFrosting/blob/master/userfrosting/templates/themes/default/account/login.twig#L56-L64)
 
-## I have an error. What do I do?
+**Q: I'm using the ufFormSubmit function but it's still now working. What now?**
+
+A: There are two things to check at this point. Go to the page in your browser where the form should be and view the source. Go to the lines where ufFormSubmit sits and check that the validators and any other server-generated content rendered correctly. At the same time, you'll want to check your browser's console for any javascript errors. If there are other javascript errors on the page you may not be able to use ufFormSubmit even if your implementation is correct. If that's the case, you'll need to resolve those other javascript errors first.
+
+Lastly, you'll want to monitor what happens when you POST your form by using your browser's network monitor. Check the response code and the parameters sent. Is the CSRF token present?
+
+
+## I have a different/unknown error. What do I do?
 
 ### Basic error mitigation:
 With time, most errors can be hammered out with a bit of investigation and elbow grease. Here are the steps I take when investigating a random error that I have no idea about:
@@ -65,4 +72,6 @@ With time, most errors can be hammered out with a bit of investigation and elbow
 3. Go through the code, following the course of the stack trace in reverse. Do the values passed to my functions and classes reflect what I expect? Double check the stack trace, you should see much of the calculated values that get passed into functions.
 
 ### There's something else I'm confused about.
-Ever heard of GIMF? If not, google it. Seriously though, much of UserFrosting's environment is built on code provided by 3rd party vendors. So, if you are coming up with no google results for "userfrosting here's my issue" you might just try "here's my issue".
+Ever heard of GIMF? If not, google it. Seriously though, much of UserFrosting's environment is built on code provided by 3rd party vendors and it's your due diligence to learn from their documentation. So, if you are coming up with no google results for "userfrosting here's my issue" you might just try "here's my issue". You can also double check in the error log for which vendor the error occurs with and include this in your search (eg: "laravel querybuilder error").
+
+Another great place to look is in [UserFrosting's chat history](https://gitter.im/userfrosting/UserFrosting) (see the search bar in the top right corner).
