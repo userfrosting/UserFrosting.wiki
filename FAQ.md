@@ -28,6 +28,13 @@ This filter just adds quotes around your text, `{{ "Here is my whole quote" | fa
 ### Q: I hear logins should never take place over http, but always https. How can I do this with UF?
 A: Use a service that provides ssl certificates for an https connection. They are free nowadays with letsencrypt, cloudflare, and other providers.
 
+## Security
+
+### Q: "What are some guidelines for maintaining responsible session security with PHP?
+**" There's information all over the web and it's about time it all landed in one place!"**
+
+A: See the [stackoverflow question and answer](http://stackoverflow.com/questions/328/php-session-security)
+
 ## Code Tips and Tricks
 
 ### Q: How do I enable Twig's dump() function?
