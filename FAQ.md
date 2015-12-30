@@ -1,0 +1,68 @@
+# Frequently Asked Questions
+
+## Install, Config, and Basics for Beginners
+
+### Q: I use Windows, what's the best way to install Composer?
+A: Composer offers a handy installer for windows users. It's available from their [download page](https://getcomposer.org/download/). (When installing, choosing the option to add context menus can be very helpful.)
+
+### Q: How should I set up UserFrosting for development?
+A: You should have two copies of your UserFrosting project. One you keep on your local dev machine, and the public one people will be using. Your local copy will be the place where you do all your coding and testing. Once it's perfect, you upload to the public server. With this method you leave little to no chance of accidentally breaking the site that has active users.
+
+### Q: What are ".twig" files??
+A: These files contain the "View" for your site. All of your HTML sits in these files. Why the "twig" extension, you ask? Because these files hold more than vanilla HTML. You can use Twig code to perform basic programmatic tasks like iterating over arrays, using variables, and more of the basics.
+
+### Q: How do I put php code into my twig file?
+A: You don't. UserFrosting is based on and requires that you follow the Model-View-Controller format. Anything you need to do with PHP is probably best suited for your controller or model, not the view. In the controller you will generate the necessary variables for your twig template to render.
+
+### Q: But I just want a little bit of php to format some text!
+A: Okay, there might already be [an extension to do what you need](http://twig.sensiolabs.org/doc/extensions/index.html#extensions-install). If there isn't a twig extension for what you need, you can write your own filter like so (this would sit in the setupTwig() function within `/models/UserFrosting.php`:
+```
+$twig = $app->view()->getEnvironment();
+
+$twig->addFilter(new \Twig_SimpleFilter('fancy_quoted', function ($input) {
+    return "&ldquo;".$input."&rdquo;";
+}));
+```
+This filter just adds quotes around your text, `{{ "Here is my whole quote" | fancy_quoted }}` => `“Here is my whole quote”`
+
+## Code Tips and Tricks
+
+### Q: How do I enable Twig's dump() function?
+A: Twig is configured through Slim\Views\Twig. Options you would normally pass to `new Twig_Environment()` are instead passed to parserOptions in Slim\Views\Twig. To access the parserOptions, you'll need to modify the "Instantiate the Slim application" section of `config-userfrosting.php`
+```
+$app = new \UserFrosting\UserFrosting([
+        'view' =>           $view = new \Slim\Views\Twig(),
+        'mode' =>           'dev'   // Set to 'dev' or 'production'
+    ]);
+   
+$view->parserOptions = array(
+	'debug' => true
+);
+$view->parserExtensions = array(     //similar to parserOptions, this line is necessary to enable debug (and dump())
+	'Twig_Extension_Debug'
+);
+```
+
+
+## Why is _this_ happening?
+
+### When I submit a form it takes me to a blank screen.
+What is probably happening: You are submitting a form without including the CSRF token. Most of the time you'll be submitting forms via AJAX. To do this, you'll generally want to use the [ufFormSubmit function](https://github.com/userfrosting/UserFrosting/blob/c292d0e54710852a4ecc2374db0a526850128955/public/js/userfrosting.js#L79-L138) to get your form ready. See it below
+```
+// Process a UserFrosting form, displaying messages from the message stream and executing specified callbacks
+function ufFormSubmit(formElement, validators, msgElement, successCallback, msgCallback, beforeSubmitCallback)
+```
+
+A great and very simple example of this function in use is on the [Login page.](https://github.com/userfrosting/UserFrosting/blob/master/userfrosting/templates/themes/default/account/login.twig#L56-L64)
+
+## I have an error. What do I do?
+
+### Basic error mitigation:
+With time, most errors can be hammered out with a bit of investigation and elbow grease. Here are the steps I take when investigating a random error that I have no idea about:
+
+1. Check the error log, read through the entire stack trace. Where does the error occur? 
+2. What changed between when it worked and now?
+3. Go through the code, following the course of the stack trace in reverse. Do the values passed to my functions and classes reflect what I expect? Double check the stack trace, you should see much of the calculated values that get passed into functions.
+
+### There's something else I'm confused about.
+Ever heard of GIMF? If not, google it. Seriously though, much of UserFrosting's environment is built on code provided by 3rd party vendors. So, if you are coming up with no google results for "userfrosting here's my issue" you might just try "here's my issue".
