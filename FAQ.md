@@ -28,6 +28,17 @@ This filter just adds quotes around your text, `{{ "Here is my whole quote" | fa
 ### Q: I hear logins should never take place over http, but always https. How can I do this with UF?
 A: Use a service that provides ssl certificates for an https connection. They are free nowadays with letsencrypt, cloudflare, and other providers.
 
+## Things you should have learned from [the tutorials](http://www.userfrosting.com/tutorials/)
+
+### Q: How do I add a new page?
+A: Try [tutorial 1, Creating a New Page](http://www.userfrosting.com/tutorials/lesson-1-new-page/).
+
+### Q: How do I create a new form that edits some data in the database?
+A: Try [tutorial 2, Processing a Form Submission](http://www.userfrosting.com/tutorials/lesson-2-process-form/)
+
+### Q: How do I use a new database table, custom to my app?
+A: Try [tutorial 3, Extending the Data Model](http://www.userfrosting.com/tutorials/lesson-3-data-model/).
+
 ## Security
 
 ### Q: "What are some guidelines for maintaining responsible session security with PHP?
