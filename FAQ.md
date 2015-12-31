@@ -79,6 +79,9 @@ $view->parserExtensions = array(     //similar to parserOptions, this line is ne
 UFModel disables timestamps by default. Your data model most likely extends from this so you'll need to reenable them on a model-by-model basis. To do this, add the following line within the class that defines your model:
 `public $timestamps = true;`
 
+### Q: How do I access settings in my config?
+A: `$app->config('parameter')['deeper parameter']` so if you want to find out the "user_id_master", just do `$app->config('user_id_master')`. If you want to find the site's public uri, use `$app->config('uri')['public']`.
+
 ### Q: How do I not use SMTP to send mail?
 A: In config-userfrosting.php, change `'mail' => 'smtp'` to `'mail' => ''`
 
