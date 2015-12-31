@@ -86,7 +86,7 @@ A: `$app->config('parameter')['deeper parameter']` so if you want to find out th
 A: In config-userfrosting.php, change `'mail' => 'smtp'` to `'mail' => ''`
 
 ### Q: How does UserFrosting accomplish _this_?
-A: Most of UF's functionality can be understood by traversing through the code. The best way to do this is not to open each file and search through it. Rather, use a text editor that allows you to search for text within a set of folders or search through the code on github. (eg: [How does UF send emails](https://github.com/userfrosting/UserFrosting/search?utf8=%E2%9C%93&q=send+email)?)
+A: Most of UF's functionality can be understood by traversing through the code. The best way to do this is not to open each file and search through it. Rather, use a text editor that allows you to search for text within a set of folders or search through the code on github. (eg: [How does UF send emails](https://github.com/userfrosting/UserFrosting/search?utf8=%E2%9C%93&q=send+email)?) This works really well because both UF and the many vendors that provide code have included either helpful comments or named the functions/classes in a manner that just makes sense.
 
 ## :suspect: Why is _this_ happening?
 
