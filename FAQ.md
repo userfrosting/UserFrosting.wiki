@@ -64,6 +64,12 @@ $view->parserExtensions = array(     //similar to parserOptions, this line is ne
 );
 ```
 
+### Q: How do I take advantage of the updated_at and created_at columns in my database table?
+UFModel disables timestamps by default. Your data model most likely extends from this so you'll need to reenable them on a model-by-model basis. To do this, add the following line within the class that defines your model:
+`public $timestamps = true;`
+
+### Q: How do I not use SMTP to send mail?
+A: In config-userfrosting.php, change `'mail' => 'smtp'` to `'mail' => ''`
 
 ## Why is _this_ happening?
 
