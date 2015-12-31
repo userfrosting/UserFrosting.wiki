@@ -23,10 +23,18 @@ $twig->addFilter(new \Twig_SimpleFilter('fancy_quoted', function ($input) {
     return "&ldquo;".$input."&rdquo;";
 }));
 ```
-This filter just adds quotes around your text, `{{ "Here is my whole quote" | fancy_quoted }}` => `“Here is my whole quote”`
+This filter just adds those fancy quotes (the kind that makes copying and pasting code a headache) around your text,
+
+`{{ "Here is my whole quote" | fancy_quoted }}` => `“Here is my whole quote”`
 
 ### Q: I hear logins should never take place over http, but always https. How can I do this with UF?
 A: Use a service that provides ssl certificates for an https connection. They are free nowadays with letsencrypt, cloudflare, and other providers.
+
+### Q: Where do I find "config.js" or "theme.css"?
+A: These are [dynamically generated files](https://github.com/userfrosting/UserFrosting/blob/master/public/index.php#L402-L412).
+* To edit theme.css: Each Theme/Sub-Theme has their own theme.css file within `templates/themes/THEME_NAME/`.
+* To edit config.js: Modify the `configJS()` function within UserFrosting's [BaseController](https://github.com/userfrosting/UserFrosting/blob/master/userfrosting/controllers/BaseController.php#L62-L68)
+
 
 ## Things you should have learned from [the tutorials](http://www.userfrosting.com/tutorials/)
 
@@ -34,7 +42,7 @@ A: Use a service that provides ssl certificates for an https connection. They ar
 A: Try [tutorial 1, Creating a New Page](http://www.userfrosting.com/tutorials/lesson-1-new-page/).
 
 ### Q: How do I create a new form that edits some data in the database?
-A: Try [tutorial 2, Processing a Form Submission](http://www.userfrosting.com/tutorials/lesson-2-process-form/)
+A: Try [tutorial 2, Processing a Form Submission](http://www.userfrosting.com/tutorials/lesson-2-process-form/).
 
 ### Q: How do I use a new database table, custom to my app?
 A: Try [tutorial 3, Extending the Data Model](http://www.userfrosting.com/tutorials/lesson-3-data-model/).
@@ -70,6 +78,9 @@ UFModel disables timestamps by default. Your data model most likely extends from
 
 ### Q: How do I not use SMTP to send mail?
 A: In config-userfrosting.php, change `'mail' => 'smtp'` to `'mail' => ''`
+
+### Q: How does UserFrosting accomplish _this_?
+A: Most of UF's functionality can be understood by traversing through the code. The best way to do this is not to open each file and search through it. Rather, use a text editor that allows you to search for text within a set of folders or search through the code on github. (eg: [How does UF send emails](https://github.com/userfrosting/UserFrosting/search?utf8=%E2%9C%93&q=send+email)?)
 
 ## Why is _this_ happening?
 
