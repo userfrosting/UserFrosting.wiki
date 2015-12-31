@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-## Install, Config, and Basics for Beginners
+## :wrench: Install, Config, and Basics for Beginners
 
 ### Q: I use Windows, what's the best way to install Composer?
 A: Composer offers a handy installer for windows users. It's available from their [download page](https://getcomposer.org/download/). (When installing, choosing the option to add context menus can be very helpful.)
@@ -39,7 +39,7 @@ A: These are [dynamically generated files](https://github.com/userfrosting/UserF
 ### Q: What's the difference between a user's primary group and the other groups they belong to? 
 A: The primary group is the main group that the user is assigned to. This controls certain things like their theme. The other groups that a user belongs to are more like "roles" that offer more granular controls of users' abilities.
 
-## Things you should have learned from [the tutorials](http://www.userfrosting.com/tutorials/)
+## :sweat_smile: Things you should have learned from [the tutorials](http://www.userfrosting.com/tutorials/)
 
 ### Q: How do I add a new page?
 A: Try [tutorial 1, Creating a New Page](http://www.userfrosting.com/tutorials/lesson-1-new-page/).
@@ -50,14 +50,14 @@ A: Try [tutorial 2, Processing a Form Submission](http://www.userfrosting.com/tu
 ### Q: How do I use a new database table, custom to my app?
 A: Try [tutorial 3, Extending the Data Model](http://www.userfrosting.com/tutorials/lesson-3-data-model/).
 
-## Security
+## :key: Security
 
 ### Q: "What are some guidelines for maintaining responsible session security with PHP?
 **" There's information all over the web and it's about time it all landed in one place!"**
 
 A: See the [stackoverflow question and answer](http://stackoverflow.com/questions/328/php-session-security)
 
-## Code Tips and Tricks
+## :diamonds: Code Tips and Tricks
 
 ### Q: How do I enable Twig's dump() function?
 A: Twig is configured through Slim\Views\Twig. Options you would normally pass to `new Twig_Environment()` are instead passed to parserOptions in Slim\Views\Twig. To access the parserOptions, you'll need to modify the "Instantiate the Slim application" section of `config-userfrosting.php`
@@ -88,7 +88,7 @@ A: In config-userfrosting.php, change `'mail' => 'smtp'` to `'mail' => ''`
 ### Q: How does UserFrosting accomplish _this_?
 A: Most of UF's functionality can be understood by traversing through the code. The best way to do this is not to open each file and search through it. Rather, use a text editor that allows you to search for text within a set of folders or search through the code on github. (eg: [How does UF send emails](https://github.com/userfrosting/UserFrosting/search?utf8=%E2%9C%93&q=send+email)?)
 
-## Why is _this_ happening?
+## :suspect: Why is _this_ happening?
 
 ### When I submit a form it takes me to a blank screen.
 What is probably happening: You are submitting a form without including the CSRF token. Most of the time you'll be submitting forms via AJAX. To do this, you'll generally want to use the [ufFormSubmit function](https://github.com/userfrosting/UserFrosting/blob/c292d0e54710852a4ecc2374db0a526850128955/public/js/userfrosting.js#L79-L138) to get your form ready. See it below
@@ -106,7 +106,7 @@ A: There are two things to check at this point. Go to the page in your browser w
 Lastly, you'll want to monitor what happens when you POST your form by using your browser's network monitor. Check the response code and the parameters sent. Is the CSRF token present?
 
 
-## I have a different/unknown error. What do I do?
+## :eyes: I have a different/unknown error. What do I do?
 
 ### Basic error mitigation:
 With time, most errors can be hammered out with a bit of investigation and elbow grease. Here are the steps I take when investigating a random error that I have no idea about:
