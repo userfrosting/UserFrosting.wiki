@@ -36,6 +36,9 @@ A: These are [dynamically generated files](https://github.com/userfrosting/UserF
 * To edit config.js: Modify the `configJS()` function within UserFrosting's [BaseController](https://github.com/userfrosting/UserFrosting/blob/master/userfrosting/controllers/BaseController.php#L62-L68)
 
 
+### Q: What's the difference between a user's primary group and the other groups they belong to? 
+A: The primary group is the main group that the user is assigned to. This controls certain things like their theme. The other groups that a user belongs to are more like "roles" that offer more granular controls of users' abilities.
+
 ## Things you should have learned from [the tutorials](http://www.userfrosting.com/tutorials/)
 
 ### Q: How do I add a new page?
