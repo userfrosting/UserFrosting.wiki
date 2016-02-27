@@ -95,7 +95,7 @@ In my case, I added the following:
                         </div>
                         {% endif %}
 ```
-As you can see, it checks wether the user has the permission to alter the “comment” column. The permissions are stored in authorize_group table with the corresponding prefix. You can edit it there manually or you can log in as root and go to “Configuration” -> “Groups” -> Click “Actions” on the default primary group (or whatever you want it to be) -> “Authorization rules” ->  Click “Actions” on the “update_account_settings” hook -> “Edit rule” -> change it to: 
+As you can see, it checks whether the user has the permission to alter the “comment” column. The permissions are stored in authorize_group table with the corresponding prefix. You can edit it there manually or you can log in as root and go to “Configuration” -> “Groups” -> Click “Actions” on the default primary group (or whatever you want it to be) -> “Authorization rules” ->  Click “Actions” on the “update_account_settings” hook -> “Edit rule” -> change it to: 
 ```
 “equals(self.id, user.id)&&in(property,["email","locale","password","comment"])”
 ```
