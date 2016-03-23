@@ -1,4 +1,4 @@
-On a regular basis people are faced with a server error 500 when trying to submit data in UF. More often than not this is due to a missing csrf token.
+On a regular basis people are faced with an unexplained server error 400 when trying to `POST` data in UF. More often than not this is due to a missing csrf token.
 
 Here is a non-exhaustive list of ways to include a csrf token in your post request.
 
