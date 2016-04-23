@@ -68,6 +68,14 @@ Slim 3 has gotten rid of "hooks" (which are usually called *event dispatchers* i
 
 ## Configuration
 
+Configuration for UserFrosting is a mess.  It's tightly coupled to Slim 2's `config()` method, which means you have to define all your configuration through Slim.  This makes it difficult to use the same configuration file for multiple applications, for example in a multi-site configuration.  According to the principles of the [Twelve-Factor App](http://12factor.net/config), configuration must be stored separately from code.
+
+Slim 3 doesn't even have a `config()` method any more, so this is a good time to improve how configuration works.  I have started developing a standalone [config](https://github.com/userfrosting/config) module, which can be constructed as a separate service and injected into Slim 3's DIC, just like any other service.  It can load configuration from multiple different files (for example, a base configuration, and then site- or package- specific configs), recursively merging them together and overriding base values.  It can also support different configuration modes.
+
+Finally, it is based on a [Laravel Repository](https://github.com/illuminate/config/blob/master/Repository.php), which supports the `array.dot.syntax`.  So, instead of accessing a config variable as `$app->config('uri')['assets']['js']`, you can simply do `$config['uri.assets.js']` - much cleaner and more elegant.
+
+There is also the matter of environment variables, another practice encouraged by the 12-factor app guidelines.  Rather than maintain separate configuration files for different environments, and then manually switch between the two during development and deployment, we can simply store them directly in the server's environment variables and access them using `getenv`.  For shared hosting users, who may not be able to modify environment variables, this can be simulated with the [dotenv](https://github.com/vlucas/phpdotenv) package.
+
 ## Directory Structure
 
 
