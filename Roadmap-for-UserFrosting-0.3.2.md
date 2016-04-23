@@ -78,6 +78,14 @@ There is also the matter of environment variables, another practice encouraged b
 
 ## Directory Structure
 
+The overall organization of the codebase is a mess.  We have some controller code defined in one huge `index.php` file, while other controller code is defined in various controller classes inside of `userfrosting/controllers`.  We also have Javascript scattered around, between `/public` and inlined into various templates.  This makes it difficult to find a particular piece of client-side code.
+
+This is dumb.  I propose we move all controller code *out* of index.php and into either controller classes, or functionally grouped route files that can be included by globbing an entire directory.  "Package" code (non-core) could also define routes in a designated subdirectory, which UF will scan.
+
+Assets (JS, CSS, images, etc) should be moved out of `public` as well, and instead grouped into a core `assets` directory (again, package code could have their own `assets` subdirectories as well).  When in development mode, a special route will retrieve and render these assets, since they will no longer be available by letting the server fetch them directly from the public directory.  When the build steps are run before deployment, only the *compiled* assets will be automatically copied to the public directory.  See the section on Asset Management for more information on how this will work.
+
+We should also organize the core classes into directories to be compliant with [PSR-4](http://www.php-fig.org/psr/psr-4/).
+
 ## Authentication
 
 UF's authentication system has grown out of the system used originally in UserCake - using PHP's `$_SESSION` to store the currently authenticated user's id.  We throw in a few bells and whistles, like "remember me" (persistent login), but it still functions in fundamentally the same way.
