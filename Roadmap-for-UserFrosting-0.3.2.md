@@ -56,6 +56,16 @@ However, there is no intention to make UF a general-purpose framework in the sam
 
 ## Upgrade to Slim 3
 
+Slim 3 has been out [for over four months now](http://www.slimframework.com/2015/12/07/slim-3.html), and has a lot of exciting new features:
+
+- PSR-7 compliance
+- Easier access to common services through Pimple, a dependency injection container (DIC)
+- Even slimmer, outsourcing a lot of services that we didn't use anyway
+
+The upgrade will require a fundamental change in how the code is architected.  Rather than handfuls of code scattered around `initialize.php`, `config-userfrosting.php`, and `UserFrosting.php`, we'll design object-oriented services that handle initialization and then inject these into Slim's DI container.
+
+Slim 3 has gotten rid of "hooks" (which are usually called *event dispatchers* in other frameworks).  The hope is to redesign UF so that it doesn't need hooks (as discussed earlier) for extending functionality.  However, if we do, there are third-party options available such as Laravel's [Events](https://laravel.com/docs/5.2/events).
+
 ## Configuration
 
 ## Directory Structure
