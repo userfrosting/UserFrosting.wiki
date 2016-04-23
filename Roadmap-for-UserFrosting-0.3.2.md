@@ -46,9 +46,13 @@ Think about it like the construction of a new building.  A "coder" is your const
 
 UserFrosting, perhaps, is a prefab - it makes a lot of the basic design decisions for you, and functions out of the box, but you need to make it into a home.
 
-### UserFrosting is not a framework (well, this depends on how you define framework).
+### UserFrosting is not a web framework (well, this depends on how you define framework).
 
+A web framework generally provides useful tools and services to make it easier to develop a web application in an organized, well-designed manner.  However, it doesn't usually provide a starting point for a complete, working application.
 
+UserFrosting is designed to work out of the box.  UserFrosting *is built on top of a framework* (Slim), but as a fully functional application that relies on a mix of in-house and external components, it's unclear whether UF itself qualifies as a framework.  UF is geared specifically towards web applications that are centered around the actitivies of users.  It also provides a good example of how to use Slim (which *is* a framework) with other components to build a web application.
+
+However, there is no intention to make UF a general-purpose framework in the same sense as Laravel or Symfony.  Those things already exist!
 
 ## Upgrade to Slim 3
 
