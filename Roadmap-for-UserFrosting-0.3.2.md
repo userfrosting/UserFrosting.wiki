@@ -78,13 +78,17 @@ There is also the matter of environment variables, another practice encouraged b
 
 ## Directory Structure
 
-
 ## Authentication
 
+UF's authentication system has grown out of the system used originally in UserCake - using PHP's `$_SESSION` to store the currently authenticated user's id.  We throw in a few bells and whistles, like "remember me" (persistent login), but it still functions in fundamentally the same way.
 
+Unfortunately, using `$_SESSION` does not scale well to very large applications, and furthermore it is at the mercy of the whims of PHP and the operating system's session cleanup routines.  We should decouple the *storage* of authenticated users from their representation in UF, and allow authenticated users to be stored via other means on the server (database, native sessions, etc).
 
+To do this, we might as well take advantage of an existing package - again, why reinvent the wheel?  Some possibilities include:
 
-
+- [Sentinel](https://cartalyst.com/manual/sentinel/2.0)
+- [Confide](https://github.com/Zizaco/confide)
+- Laravel's [Authentication](https://laravel.com/docs/5.2/authentication) and [Authorization](https://laravel.com/docs/5.2/authorization) packages
 
 ## Asset Management and Build Process
 
