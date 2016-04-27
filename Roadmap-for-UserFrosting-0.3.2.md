@@ -98,6 +98,28 @@ To do this, we might as well take advantage of an existing package - again, why 
 - [Confide](https://github.com/Zizaco/confide)
 - Laravel's [Authentication](https://laravel.com/docs/5.2/authentication) and [Authorization](https://laravel.com/docs/5.2/authorization) packages
 
+## Error Handling
+
+Our current approach to error handling is to add a flash message to the alert stream, and then use Slim (v2)'s `halt` method.  For example, when checking that the account is enabled during login:
+
+```
+   // Check that the user's account is enabled
+   if ($user->flag_enabled == 0){
+       $ms->addMessageTranslated("danger", "ACCOUNT_DISABLED");
+       $this->_app->halt(403);
+   }
+```
+
+This presents a couple problems.  First of all, Slim 3 no longer has a `halt` method - we would now have to generate a complete response.  This would make our code considerably messier.  
+
+The bigger issue is that by immediately returning the response, we are closing off the possibility of implementing more extensive functionality in a generic way.  For example, right now our pattern is to *always* add a message to the alert stream and return an HTTP error code response.  This is really only designed for AJAX requests, for example when we want to let the client-side code handle the rendering of error messages within a page.
+
+But, what if we just want to take the user to a custom error page?  If there is an error in a `GET` route that renders a page, for example, UF gives you a white screen of death, and you don't get to see any sign of an error message until you navigate to a different page.  It might be more useful in these cases if something in the route that renders the page, fails, to take the user to a custom error page.
+
+We can handle both of these cases by throwing an exception that corresponds to the type of error, e.g. `BadRequestException`, `UnauthorizedException`, etc.  Then when Slim's error-handler catches the exception, it can take into account the type of request (XHR/AJAX vs traditional) and choose to either add a message to error stream and return an error code, or return a response containing a custom error page.
+
+Of course, there are situations where neither of these responses are appropriate.  For example, if an unauthenticated client attempts to access a page restricted to authenticated users, you might want to simply redirect the client to the login page (rather than display a custom error page).  In these cases, it will be up to the controller to take an appropriate action instead of throwing an exception.
+
 ## Asset Management and Build Process
 
 If you've ever created even the most basic, static web page, you've probably needed to include external resources such as Javascript, CSS, and image/video files.  For example, consider the following example page:
