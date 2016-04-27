@@ -1,5 +1,8 @@
 # Additional resources for UserFrosting
 
+## Planning for 0.3.2
+- [Roadmap](https://github.com/userfrosting/UserFrosting/wiki/Roadmap-for-UserFrosting-0.3.2)
+
 ## Current Version (0.3.1)
 
 - [Frequently Asked Questions](FAQ)
