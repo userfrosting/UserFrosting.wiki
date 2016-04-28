@@ -28,6 +28,10 @@ An example of how to apply the ufFormSubmit() function, taken from said tutorial
         {% endblock %}
 ```
 
+A common problem is that a developer has some Javascript errors on a page that calls `ufFormSubmit`.  Depending on where the error is, this can cause your browser to quietly submit your form using the "traditional method" rather than invoking `ufFormSubmit`.  Since `ufFormSubmit` is also responsible for appending the CSRF token to the request, this can lead to unexpected `400` errors.
+
+To check for these "silent" Javascript errors, you should open up your browser's console.  If you don't know how to use your browser's console, now is a good time to Google it :wink: .
+
 ##2. Appending the CSRF token manually in AJAX
 
 Sometimes, in particular when you are using third party widgets, it might not be possible for you to use the ufFormSubmit() function. One way to proceed in such cases is to append the token to the array or object your are handing over to AJAX. In fact, that is what the ufFormSubmit() function [does](https://github.com/userfrosting/UserFrosting/blob/master/public/js/userfrosting.js#L106-L115). An example is shown here:
