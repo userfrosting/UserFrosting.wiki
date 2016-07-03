@@ -1,8 +1,8 @@
-# Roadmap for UserFrosting 0.3.2
+# Roadmap for UserFrosting 4
 
 UserFrosting has come a long way from its procedural, chaotic origins.  We've outsourced much of the common functionality to third-party components, freeing us to work on new features and provide support in chat.  However, we still have a long way to go.
 
-This roadmap outlines our goals and proposed implementation strategies for UF 0.3.2 and beyond.  These are not set in stone, and are subject to change as our plan evolves.
+This roadmap outlines our goals and proposed implementation strategies for UF 4 and beyond.  These are not set in stone, and are subject to change as our plan evolves.
 
 ## What is UserFrosting?
 
