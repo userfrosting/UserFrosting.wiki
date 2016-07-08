@@ -1,4 +1,4 @@
-# Additional resources for UserFrosting 
+# Additional resources for UserFrosting
 
 ## Planning for UF 4
 - [Roadmap](https://github.com/userfrosting/UserFrosting/wiki/Roadmap-for-UserFrosting-4)
