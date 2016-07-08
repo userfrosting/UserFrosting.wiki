@@ -21,7 +21,7 @@
 - [Application Lifecycle](UserFrosting-Application-Lifecycle)
 - [Planning documents for 0.3.0](Planning-for-v0.3.x)
 
-## Version 0.2.2 and earlier
+## Version 0.2.2 and earlier (deprecated)
 
 - [Change log for 0.2.x and earlier](0.2.x-only-Change-Log)
 - [Getting started with UserFrosting](0.2.0-only-Getting-Started-with-UserFrosting)
