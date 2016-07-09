@@ -136,4 +136,4 @@ With time, most errors can be hammered out with a bit of investigation and elbow
 #### There's something else I'm confused about.
 Ever heard of GIMF? If not, google it. Seriously though, much of UserFrosting's environment is built on code provided by 3rd party vendors and it's your due diligence to learn from their documentation. So, if you are coming up with no google results for "userfrosting here's my issue" you might just try "here's my issue". You can also double check in the error log for which vendor the error occurs with and include this in your search (eg: "laravel querybuilder error").
 
-Another great place to look is in [UserFrosting's chat history](https://gitter.im/userfrosting/UserFrosting) (see the search bar in the top right corner).
+Another great place to look is in [UserFrosting's chat history](https://chat.userfrosting.com/channel/support).  You can also look in our old chat room, at `https://gitter.im/userfrosting/UserFrosting`.
