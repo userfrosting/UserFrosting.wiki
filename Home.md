@@ -1,7 +1,8 @@
 # Additional resources for UserFrosting
 
 ## Planning for UF 4
-- [Roadmap](https://github.com/userfrosting/UserFrosting/wiki/Roadmap-for-UserFrosting-4)
+- [Roadmap](Roadmap-for-UserFrosting-4)
+- [TODO list for v4](TODO-list-for-UF4)
 
 ## Current Version (0.3.1)
 
