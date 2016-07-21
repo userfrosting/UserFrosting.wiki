@@ -68,3 +68,14 @@ $uf->run();
   - services: extend/override?
 
 I don't see sprinkles calling any methods other than the one to register a custom services container so, this part: https://github.com/userfrosting/bones/blob/master/public/index.php#L15-L20 for each sprinkle's service provider anything that needs to be run immediately can be placed in the DI container and there will be some listing of init services in `sprinkle.json`.  Since DI dependencies are automatically run when first invoked, we won't need any additional hook system for specifying the run order dependencies will get resolved as needed by Pimple 😀
+
+## Migrating code
+
+I've tried to split up the "core" code into three main sprinkles - `core`, `account`, and `admin`.  `core` should just have the features that you would need for a basic, unauthenticated website.  `account` should handle auth, access control, registration, password reset, basic user dashboard pages, etc.  `admin` should handle group management, site settings, auth rules, and those goodies.
+
+Right now we need to:
+
+- Get the controllers moved over to a Slim 3 compatible structure
+- Move request processing over to use Fortress 2
+- Get rid of `DatabaseTable` and just use the table name directly in the model class
+- Rename `Group` to `Role`, and "primary groups" to just "group"
