@@ -11,6 +11,33 @@ The first thing we need to do is nail down the extension system.  v4 will consis
 - installation scripts (migrations)
 - validation schema
 
+So, an example directory structure would look like:
+
+- sprinkles
+  - core
+    - assets
+    - config
+    - locale
+    - routes
+    - schema
+    - src
+    - templates
+    - composer.json
+    - sprinkle.json
+  - account
+    - assets
+    - routes
+    - schema
+    - src    
+    - templates
+    - composer.json    
+    - sprinkle.json   
+  - nyx
+    - assets
+    - templates
+    - composer.json    
+    - sprinkle.json
+
 The first thing to figure out is how sprinkles will mesh with the core functionality and each other.  We want to avoid hooks, in favor of extending or replacing entire resources.  In chat, we proposed the following system:
 
 - Each sprinkle will have a `sprinkle.json` file, similar to `composer.json` for PHP modules, that specifies other sprinkles upon which it depends.
