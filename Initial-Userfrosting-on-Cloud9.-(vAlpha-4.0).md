@@ -1,5 +1,6 @@
 # Setting up your workspace
 The first thing you have to do, is create a workspace for Userfrosting. Press the giant "+" to get started.
+
 ![Create new](http://p1.pichost.me/640/79/2044415.png)
 
 Next you'll have to give it a name, and chose the "PHP, Apache & MySQL" template. Do **not** use the clone from git function, as it can often act weird, and not clone properly.
