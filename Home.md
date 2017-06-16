@@ -1,10 +1,10 @@
 # Additional resources for UserFrosting
 
-## Planning for UF 4
+## Current Version (UF 4)
 - [Roadmap](Roadmap-for-UserFrosting-4)
 - [TODO list for v4](TODO-list-for-UF4)
 
-## Current Version (0.3.1)
+##  Version 0.3.1
 
 - [Frequently Asked Questions](FAQ)
 - [Using alternative database technologies](Using-alternative-database-technologies)
