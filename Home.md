@@ -1,6 +1,10 @@
-# Additional resources for UserFrosting
+# Internal documents for UserFrosting
 
-## Current Version (UF 4)
+## Version 4.2
+
+## Version 4.1
+
+## Version 4.0
 - [Roadmap for 4.0](Roadmap-for-UserFrosting-4)
 - [TODO list for v4](TODO-list-for-UF4)
 
@@ -16,16 +20,15 @@
 - [Additional troubleshooting](Troubleshooting-UserFrosting)
 - [Useful helper functions for HandlebarsJS](Useful-helpers-for-HandlebarsJS)
 
-## Version 0.3.0 (deprecated)
+## Version 0.3.0
 
 - [Roadmap for 0.3.0](Planning-for-v0.3.x)
 - [Adding a new field to an existing table](How-to-add-a-field-to-an-existing-table-(for-version-0.3.0)) (by @leanpanda)
 - [Application Lifecycle](UserFrosting-Application-Lifecycle)
 
-## Version 0.2.2 and earlier (deprecated)
+## Version 0.2.2 and earlier
 
 - [Roadmap for 0.2.2](0.2.2-release-planning)
-- [Change log for 0.2.x and earlier](0.2.x-only-Change-Log)
 - [Accessing user fields](0.2.2-and-earlier---Accessing-user-data)
 - [Adding a navigation menu item](0.2.2-only---Adding-a-navigation-menu-item)
 - [Adding a new user field](0.2.2-only---How-to-add-a-new-user-field)
