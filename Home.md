@@ -1,6 +1,7 @@
 # Internal documents for UserFrosting
 
 ## Version 4.2
+- [Roadmap for 4.2](4.2/roadmap)
 
 ## Version 4.1
 
