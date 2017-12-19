@@ -1,7 +1,9 @@
-# Internal documents for UserFrosting
+# Internal planning documents for UserFrosting
+
+**User-contributed guides for legacy versions of UserFrosting have been moved to https://legacy.userfrosting.com.**
 
 ## Version 4.2
-- [Roadmap for 4.2](4.2/roadmap)
+- [Roadmap for 4.2](Roadmap-for-UserFrosting-4.2)
 
 ## Version 4.1
 
@@ -9,28 +11,11 @@
 - [Roadmap for 4.0](Roadmap-for-UserFrosting-4)
 - [TODO list for v4](TODO-list-for-UF4)
 
-##  Version 0.3.1
+## Versions 0.3.0 and 0.3.1
 
-- [Frequently Asked Questions](FAQ)
-- [Using alternative database technologies](Using-alternative-database-technologies)
-- [Migrating from 0.3.0 to 0.3.1](How-to-migrate-from-0.3.0-to-0.3.1-(high-level-steps)) (by @leanpanda)
-- [How to add a login username password field to the home page](How-to-add-a-login-username-password-field-to-the-home-page-(version-0.3.1)) (by @leanpanda)
-- [How to add user fields to the database and interface](How-to-add-user-fields-(version-0.3.1)) (by @thomasspe)
-- [Troubleshooting issues with CSRF tokens](On-the-matter-of-CSRF-tokens) (by @thomasspe)
-- [Troubleshooting email problems](Email-Troubleshooting-(quick-guide)) (by @thomasspe)
-- [Additional troubleshooting](Troubleshooting-UserFrosting)
-- [Useful helper functions for HandlebarsJS](Useful-helpers-for-HandlebarsJS)
-
-## Version 0.3.0
-
-- [Roadmap for 0.3.0](Planning-for-v0.3.x)
-- [Adding a new field to an existing table](How-to-add-a-field-to-an-existing-table-(for-version-0.3.0)) (by @leanpanda)
-- [Application Lifecycle](UserFrosting-Application-Lifecycle)
+- [Roadmap for 0.3.x](Planning-for-v0.3.x)
 
 ## Version 0.2.2 and earlier
 
 - [Roadmap for 0.2.2](0.2.2-release-planning)
-- [Accessing user fields](0.2.2-and-earlier---Accessing-user-data)
-- [Adding a navigation menu item](0.2.2-only---Adding-a-navigation-menu-item)
-- [Adding a new user field](0.2.2-only---How-to-add-a-new-user-field)
-- [Authorization and access control](0.2.2-only-Authorization-access-control)
+- [Feature request list](Feature-request-list.md)
