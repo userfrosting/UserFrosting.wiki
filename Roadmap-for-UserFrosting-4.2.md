@@ -1,7 +1,10 @@
 <!-- --- title: Roadmap for UserFrosting 4.2 -->
 
+**Status**: Implemented in `develop` branch 
+
+**Related Milestone**: [4.2.0](https://github.com/userfrosting/UserFrosting/milestone/11)
+
 # Frontend vendor asset improvements
-Status: Implemented in `develop` branch
 
 Currently the frontend vendor asset system in UserFrosting faces several issues:
 
@@ -22,3 +25,5 @@ These improvements will have a consequence however. [UserFrosting/assets](https:
 6. UserFrosting's development asset server functionality is tightly coupled with UserFrosting/Assets
 
 In a nut shell, (4), (5), and (6) all lead in to [modularity improvements](https://github.com/userfrosting/assets/releases/tag/5.0.0-rc.0).
+
+# Migrations and Testing
