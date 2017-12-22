@@ -2,6 +2,9 @@
 
 **User-contributed guides for legacy versions of UserFrosting have been moved to https://legacy.userfrosting.com.**
 
+## Version 5
+- [Roadmap for 5](Roadmap-for-UserFrosting-5)
+
 ## Version 4.2
 - [Roadmap for 4.2](Roadmap-for-UserFrosting-4.2)
 
