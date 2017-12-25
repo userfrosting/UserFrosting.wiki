@@ -27,3 +27,19 @@ These improvements will have a consequence however. [UserFrosting/assets](https:
 In a nut shell, (4), (5), and (6) all lead in to [modularity improvements](https://github.com/userfrosting/assets/releases/tag/5.0.0-rc.0).
 
 # Migrations and Testing
+
+# Eloquent Extras
+
+## Remove deprecated methods?
+
+Not sure if this is safe for a minor release.
+
+## Aggregate eager loaders
+
+These include `withSum`, `withAvg`, etc.  Very useful for Sprunjing aggregates on related entities (total hours, for example).
+
+# Client-side components
+
+## Rewrite `ufForm` as a wrapper around jQuery Form Plugin?
+
+This would outsource a significant amount of maintenance and feature development.  See https://github.com/jquery-form/form/blob/master/src/jquery.form.js.  Issues related to file uploading (#717) and filtering (#834) would be partially or completely solved by integrating this plugin.  Our extra features (validation, submit button locking, checkbox transformation) could still be part of our wrapper.
