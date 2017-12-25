@@ -36,6 +36,8 @@ Not sure if this is safe for a minor release.
 
 ## Aggregate eager loaders
 
+**Status**: Implemented in `feature-with-aggregates` branch 
+
 These include `withSum`, `withAvg`, etc.  Very useful for Sprunjing aggregates on related entities (total hours, for example).
 
 # Client-side components
