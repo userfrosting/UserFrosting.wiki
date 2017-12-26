@@ -1,8 +1,14 @@
 <!-- --- title: Roadmap for UserFrosting 4.2 -->
 
+Main goals : New Migrator, NPM fix, Locale fix and Social Login. And drop the Alpha!
+
 **Status**: Implemented in `develop` branch 
 
 **Related Milestone**: [4.2.0](https://github.com/userfrosting/UserFrosting/milestone/11)
+
+# New user-facing features
+
+## Social login
 
 # Frontend vendor asset improvements
 
