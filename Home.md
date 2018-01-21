@@ -5,6 +5,9 @@
 ## Version 5
 - [Roadmap for 5](Roadmap-for-UserFrosting-5)
 
+## Version 4.3
+- [Roadmap for 4.3](Roadmap-for-UserFrosting-4.3)
+
 ## Version 4.2
 - [Roadmap for 4.2](Roadmap-for-UserFrosting-4.2)
 
