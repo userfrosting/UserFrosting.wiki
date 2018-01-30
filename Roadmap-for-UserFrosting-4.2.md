@@ -8,6 +8,10 @@ Main goals : New Migrator, NPM fix, Locale fix and Social Login. And drop the Al
 
 # New user-facing features
 
+## Miscellaneous
+
+- Allow null group assignment for users
+
 ## Social login
 
 # Frontend vendor asset improvements
