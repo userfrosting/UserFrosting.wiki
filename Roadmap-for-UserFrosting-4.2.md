@@ -11,6 +11,7 @@ Main goals : New Migrator, NPM fix, Locale fix and Social Login. And drop the Al
 ## Miscellaneous
 
 - Allow null group assignment for users
+- Factor out password rehash from `User::onLogin` into `Hasher` class and create an interface for devs to implement their own legacy hash detection
 
 ## Social login
 
