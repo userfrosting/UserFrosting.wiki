@@ -51,6 +51,8 @@ Not sure if this is safe for a minor release.
 
 These include `withSum`, `withAvg`, etc.  Very useful for Sprunjing aggregates on related entities (total hours, for example).
 
+## Update to latest version of Eloquent
+
 # Client-side components
 
 ## Rewrite `ufForm` as a wrapper around jQuery Form Plugin?
