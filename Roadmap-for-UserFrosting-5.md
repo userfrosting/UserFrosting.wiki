@@ -1,8 +1,21 @@
+**Main goals** : Completely manage sprinkles using Composer, introduce Vue.js support
+
+**Status**: Planning stage
+
+**Related Milestone**: [5.0](https://github.com/userfrosting/UserFrosting/milestone/14)
+
 ## Features
 
-### CLI Tools
+### CLI Tools & Sprinkles management
 
-Start thinking about Bakery stubbing tools - create Sprinkle, create page
+- Automatic management of sprinkles with autogeneration of the sprinkle.json file and dependencies management
+- Adding vendor name to sprinkles.
+- Start thinking about Bakery stubbing tools - create Sprinkle, create page...
+
+### Javascript frameworks
+
+- Transition from Jquery/Handlebar to Vue.js
+- Introduce Typescript support
 
 ## Architecture
 
