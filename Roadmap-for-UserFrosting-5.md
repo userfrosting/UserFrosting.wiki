@@ -1,4 +1,4 @@
-**Main goals** : Completely manage sprinkles using Composer, introduce Vue.js support
+**Main goals** : Manage sprinkles using Composer, introduce Vue.js support
 
 **Status**: Planning stage
 
@@ -6,11 +6,14 @@
 
 ## Features
 
-### CLI Tools & Sprinkles management
+### Sprinkles management
 
-- Automatic management of sprinkles with autogeneration of the sprinkle.json file and dependencies management
-- Adding vendor name to sprinkles.
-- Start thinking about Bakery stubbing tools - create Sprinkle, create page...
+- Automatic management of sprinkles with autogeneration of the sprinkle.json file and dependencies management ([#747](https://github.com/userfrosting/UserFrosting/issues/747))
+- Adding vendor name to sprinkles ([#831](https://github.com/userfrosting/UserFrosting/issues/831))
+- Factor our core, account and admin as independent sprinkles ([#830](https://github.com/userfrosting/UserFrosting/issues/830))
+
+### CLI Tools
+- Start thinking about Bakery stubbing tools - create Sprinkle, create page... ([#729](https://github.com/userfrosting/UserFrosting/issues/729) & [#728](https://github.com/userfrosting/UserFrosting/issues/728))
 
 ### Javascript frameworks
 
