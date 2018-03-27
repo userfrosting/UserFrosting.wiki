@@ -12,6 +12,8 @@
 
 - Allow null group assignment for users
 - Factor out password rehash from `User::onLogin` into `Hasher` class and create an interface for devs to implement their own legacy hash detection
+- Switch over from Slim's `NotFoundException` to our own `UserFrosting\Support\Exception\NotFoundException`
+- Factor out user creation logic from `AccountController`
 
 ## Social login
 
