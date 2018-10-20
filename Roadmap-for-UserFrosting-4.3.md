@@ -6,18 +6,22 @@
 
 **Related Milestone**: [4.3.0](https://github.com/userfrosting/UserFrosting/milestone/18)
 
-# New user-facing features
+# Require at Least PHP 7.1 ([#908](https://github.com/userfrosting/UserFrosting/issues/908))
+By the time 4.3 ships PHP5 will only be receiving security fixes. The same is true for PHP 7.0.x. Because of this, UserFrosting 4.3 will require at least PHP 7.1.
 
- - Social login (#623)
+## Use stricter typing where possible
+With PHP5 support removed, internally we should aim to leverage scalar type hints and strict typing as much as possible. This will continue work started in #711. The addition of type hints should not be added if they will cause significant backwards compatibility breaks. One of the goals of 4.3 is be a 'simple' upgrade from previous version. 
+
+# Update Illuminate packages to their latest version ([#907](https://github.com/userfrosting/UserFrosting/issues/907))
+Current version of UserFrosting is locked to Illuminate 5.4 because of a breaking change between Laravel 5.4 and 5.5. UserFrosting 4.3 will require the necessary fix to move to the latest version of Laravel.
 
 # Dev features
 
  - Remove deprecated methods?
- - Update to latest version of Eloquent
 
 ## Rework locale and translator feature
- - Implement new locale metadata (#850)
- - Add new locale selector for translator (#868)
- - Load the correct `jquery-validation` locale. (#755)
- - WELCOME message not in user's locale  (#811)
- - Localisation of date and time in the activity tables  (#632)
+ - Implement new locale metadata ([#850](https://github.com/userfrosting/UserFrosting/issues/850))
+ - Add new locale selector for translator ([#868](https://github.com/userfrosting/UserFrosting/issues/868))
+ - Load the correct `jquery-validation` locale. ([#755](https://github.com/userfrosting/UserFrosting/issues/755))
+ - WELCOME message not in user's locale  ([#811](https://github.com/userfrosting/UserFrosting/issues/811))
+ - Localisation of date and time in the activity tables  ([#632](https://github.com/userfrosting/UserFrosting/issues/632))
