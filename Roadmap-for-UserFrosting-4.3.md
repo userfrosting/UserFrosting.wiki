@@ -24,6 +24,9 @@ Current version of UserFrosting is locked to Illuminate 5.4 because of a breakin
  - WELCOME message not in user's locale  ([#811](https://github.com/userfrosting/UserFrosting/issues/811))
  - Localisation of date and time in the activity tables  ([#632](https://github.com/userfrosting/UserFrosting/issues/632))
 
+# Upload profile picture/avatar ([#870](https://github.com/userfrosting/UserFrosting/issues/870))
+Use the filesystem service introduced in 4.2 to enable this user user facing feature. Will also requires an update to Laravel, as the file download method was introduced in 5.5 and UF 4.2 still use Laravel 5.4
+
 # Other dev features
 
  - Remove deprecated methods
