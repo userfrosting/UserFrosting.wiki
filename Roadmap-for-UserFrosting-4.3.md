@@ -1,6 +1,6 @@
 <!-- --- title: Roadmap for UserFrosting 4.3 -->
 
-**Main goals** : Locale fix and Social Login.
+**Main goals** : Locale fix and Getting up to date with dependencies versions.
 
 **Status**: Planning stage
 
