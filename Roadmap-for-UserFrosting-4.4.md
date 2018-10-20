@@ -6,3 +6,6 @@
 
 **Related Milestone**: [4.4.0](https://github.com/userfrosting/UserFrosting/milestone/15)
 
+# New user-facing features
+
+ - Social login (#623)
