@@ -17,13 +17,13 @@ Current version of UserFrosting is locked to Illuminate 5.4 because of a breakin
 
 # Update to FontAwesome 5 ([#870](https://github.com/userfrosting/UserFrosting/issues/870))
 
-# Dev features
-
- - Remove deprecated methods?
-
-## Rework locale and translator feature
+# Rework locale and translator feature
  - Implement new locale metadata ([#850](https://github.com/userfrosting/UserFrosting/issues/850))
  - Add new locale selector for translator ([#868](https://github.com/userfrosting/UserFrosting/issues/868))
  - Load the correct `jquery-validation` locale. ([#755](https://github.com/userfrosting/UserFrosting/issues/755))
  - WELCOME message not in user's locale  ([#811](https://github.com/userfrosting/UserFrosting/issues/811))
  - Localisation of date and time in the activity tables  ([#632](https://github.com/userfrosting/UserFrosting/issues/632))
+
+# Other dev features
+
+ - Remove deprecated methods
