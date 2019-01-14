@@ -21,8 +21,10 @@ Current version of UserFrosting is locked to Illuminate 5.4 because of a breakin
 
 # Update dependencies
 - Composer dependencies
+- Latest PHPUnit version ([#779](https://github.com/userfrosting/UserFrosting/issues/779))
 - Latest AdminLTE version
 - FontAwesome 5 ([#870](https://github.com/userfrosting/UserFrosting/issues/870))
+- Update Handlebar ([#921](https://github.com/userfrosting/UserFrosting/issues/921))
 
 # Misc
 - Add StyleCI Integration
