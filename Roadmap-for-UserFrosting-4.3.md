@@ -9,6 +9,7 @@
 # Increase code coverage
 - 50% coverage goal for main repository
 - 100% coverage for other dependencies 
+- Add Weekly build to Travis Config
 
 # Require at Least PHP 7.1 ([#908](https://github.com/userfrosting/UserFrosting/issues/908))
 By the time 4.3 ships PHP5 will only be receiving security fixes. The same is true for PHP 7.0.x. Because of this, UserFrosting 4.3 will require at least PHP 7.1.
