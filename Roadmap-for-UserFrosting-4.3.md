@@ -14,7 +14,7 @@ Increasing the code coverage is the #1 goal to achieve before moving to new depe
 - 100% coverage for other dependencies
   - [ ] [Assets](https://github.com/userfrosting/config)
   - [x] [Cache](https://github.com/userfrosting/cache)
-  - [ ] [Config](https://github.com/userfrosting/config)
+  - [x] [Config](https://github.com/userfrosting/config)
   - [ ] [Fortress](https://github.com/userfrosting/fortress)
   - [ ] [i18n](https://github.com/userfrosting/i18n)
   - [ ] [Session](https://github.com/userfrosting/session)
