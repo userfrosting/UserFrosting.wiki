@@ -42,8 +42,8 @@ Branch | Build | Coverage
 
 | Branch | Build | Coverage | Style |
 | ------ |:-----:|:--------:|:-----:|
-[master][Cache]  | [![][cache-master-build]][cache-travis] | [![][cache-master-codecov]][cache-codecov]
-[develop][cache-develop] | [![][cache-develop-build]][cache-travis] | [![][cache-develop-codecov]][cache-codecov]
+| [master][Cache]  | [![][cache-master-build]][cache-travis] | [![][cache-master-codecov]][cache-codecov] | [![][cache-style-master]][cache-style] |
+| [develop][cache-develop] | [![][cache-develop-build]][cache-travis] | [![][cache-develop-codecov]][cache-codecov] | [![][cache-style-develop]][cache-style] |
 
 <!-- Links -->
 [Cache]: https://github.com/userfrosting/cache
@@ -56,14 +56,17 @@ Branch | Build | Coverage
 [cache-releases]: https://github.com/userfrosting/cache/releases
 [cache-travis]: https://travis-ci.org/userfrosting/cache
 [cache-codecov]: https://codecov.io/gh/userfrosting/cache
+[cache-style-master]: https://github.styleci.io/repos/82357058/shield?branch=master&style=flat
+[cache-style-develop]: https://github.styleci.io/repos/82357058/shield?branch=develop&style=flat
+[cache-style]: https://github.styleci.io/repos/82357058
 
 
 ## [Config] [![][config-version]][config-releases]
 
 | Branch | Build | Coverage | Style |
 | ------ |:-----:|:--------:|:-----:|
-[master][Config]  | [![][config-master-build]][config-travis] | [![][config-master-codecov]][config-codecov]
-[develop][config-develop] | [![][config-develop-build]][config-travis] | [![][config-develop-codecov]][config-codecov]
+| [master][Config]  | [![][config-master-build]][config-travis] | [![][config-master-codecov]][config-codecov] | [![][config-style-master]][config-style] |
+| [develop][config-develop] | [![][config-develop-build]][config-travis] | [![][config-develop-codecov]][config-codecov] | [![][config-style-develop]][config-style] |
 
 <!-- Links -->
 [Config]: https://github.com/userfrosting/config
@@ -76,7 +79,9 @@ Branch | Build | Coverage
 [config-releases]: https://github.com/userfrosting/config/releases
 [config-travis]: https://travis-ci.org/userfrosting/config
 [config-codecov]: https://codecov.io/gh/userfrosting/config
-
+[config-style-master]: https://github.styleci.io/repos/54955134/shield?branch=master&style=flat
+[config-style-develop]: https://github.styleci.io/repos/54955134/shield?branch=develop&style=flat
+[config-style]: https://github.styleci.io/repos/54955134
 
 ## [Fortress] [![][fortress-version]][fortress-releases]
 
