@@ -165,10 +165,10 @@ Branch | Build | Coverage
 
 ## [UniformResourceLocator] [![][URI-version]][URI-releases]
 
-| Branch | Build | Coverage | Style |
-| ------ |:-----:|:--------:|:-----:|
-[master][UniformResourceLocator]  | [![][URI-master-build]][URI-travis] | [![][URI-master-codecov]][URI-codecov]
-[develop][URI-develop] | [![][URI-develop-build]][URI-travis] | [![][URI-develop-codecov]][URI-codecov]
+| Branch | Build | Windows Build | Coverage | Style |
+| ------ |:-----:|:-------------:|:--------:|:-----:|
+| [master][UniformResourceLocator] | [![][URI-master-build]][URI-travis] | [![][URI-appveyor-master]][URI-appveyor] | [![][URI-master-codecov]][URI-codecov] | [![][URI-style-master]][URI-style] |
+| [develop][URI-develop] | [![][URI-develop-build]][URI-travis] | [![][URI-appveyor-master]][URI-appveyor] | [![][URI-develop-codecov]][URI-codecov] | [![][URI-style-develop]][URI-style] |
 
 <!-- Links -->
 [UniformResourceLocator]: https://github.com/userfrosting/uniformresourcelocator
@@ -181,6 +181,12 @@ Branch | Build | Coverage
 [URI-releases]: https://github.com/userfrosting/UniformResourceLocator/releases
 [URI-travis]: https://travis-ci.org/userfrosting/UniformResourceLocator
 [URI-codecov]: https://codecov.io/gh/userfrosting/UniformResourceLocator
+[URI-style-master]: https://github.styleci.io/repos/128138460/shield?branch=master&style=flat
+[URI-style-develop]: https://github.styleci.io/repos/128138460/shield?branch=develop&style=flat
+[URI-style]: https://github.styleci.io/repos/128138460
+[URI-appveyor]: https://ci.appveyor.com/project/userfrosting/uniformresourcelocator
+[URI-appveyor-master]: https://ci.appveyor.com/api/projects/status/cu1hfuar357788u1/branch/master?svg=true
+[URI-appveyor-develop]: https://ci.appveyor.com/api/projects/status/cu1hfuar357788u1/branch/develop?svg=true
 
 
 # UserFrosting Sprinkles
