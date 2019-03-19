@@ -6,9 +6,9 @@
 
 ## Planned versions
 
-- [Roadmap for 5.0](Roadmap-for-UserFrosting-5)
-- [Roadmap for 4.4](Roadmap-for-UserFrosting-4.4)
 - [Roadmap for 4.3](Roadmap-for-UserFrosting-4.3)
+- [Roadmap for 4.4](Roadmap-for-UserFrosting-4.4)
+- [Roadmap for 5.0](Roadmap-for-UserFrosting-5)
 
 ## Old releases
 
