@@ -15,11 +15,11 @@ Increasing the code coverage is the #1 goal to achieve before moving to new depe
   - [ ] [Assets](https://github.com/userfrosting/config)
   - [x] [Cache](https://github.com/userfrosting/cache)
   - [x] [Config](https://github.com/userfrosting/config)
-  - [ ] [Fortress](https://github.com/userfrosting/fortress)
-  - [ ] [i18n](https://github.com/userfrosting/i18n)
-  - [ ] [Session](https://github.com/userfrosting/session)
+  - [x] [Fortress](https://github.com/userfrosting/fortress)
+  - [x] [i18n](https://github.com/userfrosting/i18n)
+  - [x] [Session](https://github.com/userfrosting/session)
   - [ ] [Support](https://github.com/userfrosting/support)
-  - [ ] [UniformResourceLocator](https://github.com/userfrosting/uniformresourcelocator)
+  - [x] [UniformResourceLocator](https://github.com/userfrosting/uniformresourcelocator)
 
 # Require at Least PHP 7.1 ([#908](https://github.com/userfrosting/UserFrosting/issues/908))
 By the time 4.3 ships PHP5 will only be receiving security fixes. The same is true for PHP 7.0.x. Because of this, UserFrosting 4.3 will require at least PHP 7.1.
