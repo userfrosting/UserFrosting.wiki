@@ -31,12 +31,12 @@ With PHP5 support removed, internally we should aim to leverage scalar type hint
 Current version of UserFrosting is locked to Illuminate 5.4 because of a breaking change between Laravel 5.4 and 5.5. UserFrosting 4.3 will require the necessary fix to move to the latest version of Laravel.
 
 # Update dependencies
-- Composer dependencies
-- Latest PHPUnit version ([#779](https://github.com/userfrosting/UserFrosting/issues/779))
-- Latest AdminLTE version
-- FontAwesome 5 ([#870](https://github.com/userfrosting/UserFrosting/issues/870))
-- Update Handlebar ([#921](https://github.com/userfrosting/UserFrosting/issues/921))
+- [ ] Composer dependencies
+- [ ] Latest PHPUnit version ([#779](https://github.com/userfrosting/UserFrosting/issues/779))
+- [ ] Latest AdminLTE version
+- [ ] FontAwesome 5 ([#870](https://github.com/userfrosting/UserFrosting/issues/870))
+- [ ] Update Handlebar ([#921](https://github.com/userfrosting/UserFrosting/issues/921))
 
 # Misc
-- [x] Add StyleCI Integration
+- [ ] Add StyleCI Integration
 - [x] Add Weekly build to Travis Config (Done in Travis Setup)
