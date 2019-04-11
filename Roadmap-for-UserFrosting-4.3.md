@@ -10,15 +10,15 @@
 Increasing the code coverage is the #1 goal to achieve before moving to new dependencies. We won't be able to know what break with the new PHP dependencies without proper test coverage. I don't think achieving 100% coverage on UF repo is realistic for 4.3, but a 50% coverage (double 4.2 coverage) could be done by continuing the work done in 4.2 with the controllers and basic services. 
 
 # Increase code coverage
-- 50% coverage goal for main repository
-- 100% coverage for other dependencies
-  - [ ] [Assets](https://github.com/userfrosting/config)
+- [ ] 50% coverage goal for main repository
+- [x] 100% coverage for other dependencies
+  - [x] [Assets](https://github.com/userfrosting/config)
   - [x] [Cache](https://github.com/userfrosting/cache)
   - [x] [Config](https://github.com/userfrosting/config)
   - [x] [Fortress](https://github.com/userfrosting/fortress)
   - [x] [i18n](https://github.com/userfrosting/i18n)
   - [x] [Session](https://github.com/userfrosting/session)
-  - [ ] [Support](https://github.com/userfrosting/support)
+  - [x] [Support](https://github.com/userfrosting/support)
   - [x] [UniformResourceLocator](https://github.com/userfrosting/uniformresourcelocator)
 
 # Require at Least PHP 7.1 ([#908](https://github.com/userfrosting/UserFrosting/issues/908))
@@ -38,5 +38,5 @@ Current version of UserFrosting is locked to Illuminate 5.4 because of a breakin
 - Update Handlebar ([#921](https://github.com/userfrosting/UserFrosting/issues/921))
 
 # Misc
-- Add StyleCI Integration
-- Add Weekly build to Travis Config
+- [x] Add StyleCI Integration
+- [x] Add Weekly build to Travis Config (Done in Travis Setup)
