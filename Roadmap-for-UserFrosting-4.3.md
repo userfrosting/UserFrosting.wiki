@@ -29,6 +29,7 @@ With PHP5 support removed, internally we should aim to leverage scalar type hint
 
 # Update Illuminate packages to their latest version ([#907](https://github.com/userfrosting/UserFrosting/issues/907))
 Current version of UserFrosting is locked to Illuminate 5.4 because of a breaking change between Laravel 5.4 and 5.5. UserFrosting 4.3 will require the necessary fix to move to the latest version of Laravel.
+- [x] Update Laravel to 5.8
 
 # Update dependencies
 - [ ] Composer dependencies
