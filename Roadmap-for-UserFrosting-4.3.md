@@ -33,8 +33,8 @@ Current version of UserFrosting is locked to Illuminate 5.4 because of a breakin
 - [x] Update Laravel to 5.8 ([#907](https://github.com/userfrosting/UserFrosting/issues/907))
 
 # Update dependencies
-- [ ] Composer dependencies
-- [ ] Latest PHPUnit version ([#779](https://github.com/userfrosting/UserFrosting/issues/779))
+- [x] Composer dependencies
+- [x] Latest PHPUnit version ([#779](https://github.com/userfrosting/UserFrosting/issues/779))
 - [ ] Latest AdminLTE version
 - [ ] FontAwesome 5 ([#870](https://github.com/userfrosting/UserFrosting/issues/870))
 - [x] Update Handlebar ([#921](https://github.com/userfrosting/UserFrosting/issues/921))
