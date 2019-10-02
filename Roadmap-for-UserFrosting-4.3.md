@@ -2,7 +2,7 @@
 
 **Main goals** : Getting up to date with dependencies versions.
 
-**Status**: In `develop` branch
+**Status**: In `master` branch
 
 **Related Milestone**: [4.3.0](https://github.com/userfrosting/UserFrosting/milestone/18)
 
@@ -35,8 +35,8 @@ Current version of UserFrosting is locked to Illuminate 5.4 because of a breakin
 # Update dependencies
 - [x] Composer dependencies
 - [x] Latest PHPUnit version ([#779](https://github.com/userfrosting/UserFrosting/issues/779))
-- [ ] Latest AdminLTE version
-- [ ] FontAwesome 5 ([#870](https://github.com/userfrosting/UserFrosting/issues/870))
+- [x] Latest AdminLTE version
+- [x] FontAwesome 5 ([#870](https://github.com/userfrosting/UserFrosting/issues/870))
 - [x] Update Handlebar ([#921](https://github.com/userfrosting/UserFrosting/issues/921))
 
 # Misc
