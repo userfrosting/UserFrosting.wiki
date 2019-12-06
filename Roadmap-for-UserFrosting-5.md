@@ -38,6 +38,10 @@ Finally, this would make it possible to make use of two different admin UI. One 
 
 Starting with UF5, only the English locale will be shipped in a default install of UserFrosting. Other locale should be available as custom sprinkles and managed by composer, 
 
+## Dependencies upgrade
+
+- [ ] Upgrade Slim from V3 to V4
+
 ## Other Features
 
 ### CLI Bakery Tools
