@@ -24,6 +24,8 @@ On the last one, to make testing and integration easier, a single repo with all 
 
 A basic install would then be the shell, and all sprinkles, including core, loaded by Composer. 
 
+Finally, since Composer is handling all the magic, sprinkle and core dependencies for sprinkle could be introduced. [Composer extras could also be used](https://github.com/mcamara/laravel-localization/blob/1497c94e92f7b211bd9ea090ab627dac36a75a88/composer.json#L35-L44).
+
 ### Frontend separation
 
 Along proposed changes in [#830](https://github.com/userfrosting/UserFrosting/issues/830), starting UF5 there should be a clear separation between admin / normal UI. Plus, all default non-admin pages should be moved away from `core` and into a base `site` Sprinkle. In fact, a minimalist install of UF should be possible using only the `Core` sprinkle, which would itself contain no front facing pages. 
