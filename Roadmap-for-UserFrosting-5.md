@@ -48,6 +48,7 @@ Starting with UF5, only the English locale will be shipped in a default install 
 
 - [ ] Upgrade Slim from V3 to V4
 - [ ] Upgrade Laravel packages from 5.8 to 7.x
+- [ ] Upgrade Twig from V2 to V3
 
 ## Other Features
 
