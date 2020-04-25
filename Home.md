@@ -2,23 +2,18 @@
 
 **User-contributed guides for legacy versions of UserFrosting have been moved to https://legacy.userfrosting.com.**
 
-[CI Status](CI-Status)
+## [CI Status](CI-Status)
 
 ## Planned versions
 
-- [Roadmap for 4.4](Roadmap-for-UserFrosting-4.4)
 - [Roadmap for 4.5](Roadmap-for-UserFrosting-4.5)
 - [Roadmap for 5.0](Roadmap-for-UserFrosting-5)
 
 ## Old releases
 
-### Version 4.2
-- [Roadmap for 4.2](Roadmap-for-UserFrosting-4.2)
+- [Roadmap for 4.4](Roadmap-for-UserFrosting-4.4)
 - [Roadmap for 4.3](Roadmap-for-UserFrosting-4.3)
-
-### Version 4.1
-
-### Version 4.0
+- [Roadmap for 4.2](Roadmap-for-UserFrosting-4.2)
 - [Roadmap for 4.0](Roadmap-for-UserFrosting-4)
 - [TODO list for v4](TODO-list-for-UF4)
 
