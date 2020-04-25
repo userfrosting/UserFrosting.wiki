@@ -1,30 +1,17 @@
 <!-- --- title: Roadmap for UserFrosting 4.5 -->
 
-**Main goals** : New secondary theme & replace CheckEnvironment
+**Main goals** : Prepare for V5 by moving all possible system code into Core sprinkle
 
-**Status**: Planning stage
+**Status**: Development started in `develop` branch
 
-**Related Milestone**: [4.5.0](https://github.com/userfrosting/UserFrosting/milestone/15)
+**Related Milestone**: [4.5.0](https://github.com/userfrosting/UserFrosting/milestone/27)
 
-# New user-facing features
+# Preparing for V5
 
- - Social login (#623)
+Current focus is 100% on [V5](https://github.com/userfrosting/UserFrosting/wiki/Roadmap-for-UserFrosting-5) which will bring better modularity and a new framework skeleton by managing all default sprinkles with Composer.
 
-# Miscellaneous
-- Factor out password rehash from `User::onLogin` into `Hasher` class and create an interface for devs to implement their own legacy hash detection
-- Switch over from Slim's `NotFoundException` to our own `UserFrosting\Support\Exception\NotFoundException`
-- Factor out user creation logic from `AccountController`
-
-
-# Client-side components
-
-## Rewrite `ufForm` as a wrapper around jQuery Form Plugin?
-
-This would outsource a significant amount of maintenance and feature development.  See https://github.com/jquery-form/form/blob/master/src/jquery.form.js.  Issues related to file uploading (#717) and filtering (#834) would be partially or completely solved by integrating this plugin.  Our extra features (validation, submit button locking, checkbox transformation) could still be part of our wrapper.
-
-# Upload profile picture/avatar ([#870](https://github.com/userfrosting/UserFrosting/issues/870))
-Use the filesystem service introduced in 4.2 to enable this user user facing feature. Will also requires an update to Laravel, as the file download method was introduced in 5.5 and UF 4.2 still use Laravel 5.4
+Goal for this release is simple : **Move all non-essential code in the `System` namespace to the Core Sprinkle**. While this could be done in V5 itself, it would make things easier for V5 work.
 
 # Other dev features
 
- - Remove deprecated methods
+ - [ ] Remove deprecated methods
