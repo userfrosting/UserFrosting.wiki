@@ -1,11 +1,25 @@
 **Main goals** : Manage sprinkles using Composer, introduce Vue.js support
 
-**Status**: Planning stage
+**Status**: Planning stage. See [UF5 Prototype](https://github.com/Silic0nS0ldier/uf5-prototype)
 
 **Related Milestone**: [5.0](https://github.com/userfrosting/UserFrosting/milestone/14)
 
 ## Main Features
 
+### Sprinkles Management
+
+The main goal of V5 is to separate the default sprinkles in their own repo that will be managed by Composer ([#830](https://github.com/userfrosting/UserFrosting/issues/830)). 
+
+This will make testing and integration easier, a single repo with all sprinkles + support package is proposed, in a new repository (eg `UserFrosting/UserFrosting-src`). Each sprinkle could then be automatically split into they own repo, each found on composer.
+
+A basic install would then be the shell, and all sprinkles, including core, loaded by Composer. 
+
+Finally, since Composer is handling all the magic, sprinkle and core dependencies for sprinkle could be introduced. [Composer extras could also be used](https://github.com/mcamara/laravel-localization/blob/1497c94e92f7b211bd9ea090ab627dac36a75a88/composer.json#L35-L44).
+
+In details : 
+- [ ] Automatic management of sprinkles with autogeneration of the sprinkle.json file and dependencies management ([#747](https://github.com/userfrosting/UserFrosting/issues/747))
+- [ ] Adding vendor name to sprinkles ([#831](https://github.com/userfrosting/UserFrosting/issues/831))
+- [ ] Factor our core, account and admin as independent sprinkles ([#830](https://github.com/userfrosting/UserFrosting/issues/830))
 ### Services Providers Changes
 
 Since all Services Provers in UF4 resides in a single `ServiceProvider` class, it make it very difficult to properly test them. Plus, some are becoming [long hard mess](https://github.com/userfrosting/UserFrosting/blob/79d87fd398e8f8992a56bcac6d8dd382aaaa93a4/app/sprinkles/core/src/ServicesProvider/ServicesProvider.php#L121-L171) making it even more difficult to test and extend.
@@ -14,17 +28,7 @@ The idea for UF5 is to mode back each providers in it's own class. This class, w
 
 Providers to load should also be declared in a list from the config, inspired by Laravel list. Since all sprinkles config are already loaded on top of each other, many sprinkle registering an already registered provider would automatically extend it. The only drawback is in sprinkle inheritance. Right now, if one sprinkle register the service, and two other extend it, they would all piggy back on each other. Using class definition could lead to problem, similar to the `user` extension issue. This would need to be thought of when implementing the system. 
 
-### Sprinkles Management
-
-- [ ] Automatic management of sprinkles with autogeneration of the sprinkle.json file and dependencies management ([#747](https://github.com/userfrosting/UserFrosting/issues/747))
-- [ ] Adding vendor name to sprinkles ([#831](https://github.com/userfrosting/UserFrosting/issues/831))
-- [ ] Factor our core, account and admin as independent sprinkles ([#830](https://github.com/userfrosting/UserFrosting/issues/830))
-
-On the last one, to make testing and integration easier, a single repo with all sprinkles + support package is proposed, in a new repository (eg `UserFrosting/UserFrosting-src`). Each sprinkle could then be automatically split into they own repo, each found on composer.
-
-A basic install would then be the shell, and all sprinkles, including core, loaded by Composer. 
-
-Finally, since Composer is handling all the magic, sprinkle and core dependencies for sprinkle could be introduced. [Composer extras could also be used](https://github.com/mcamara/laravel-localization/blob/1497c94e92f7b211bd9ea090ab627dac36a75a88/composer.json#L35-L44).
+A preview of this was released [in version 4.4.0](https://learn.userfrosting.com/upgrading/43-to-44#services-provider)
 
 ### Frontend separation
 
@@ -43,6 +47,7 @@ Starting with UF5, only the English locale will be shipped in a default install 
 ## Dependencies upgrade
 
 - [ ] Upgrade Slim from V3 to V4
+- [ ] Upgrade Laravel packages from 5.8 to 7.x
 
 ## Other Features
 
