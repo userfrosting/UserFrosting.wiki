@@ -1,10 +1,10 @@
 # UserFrosting
 
-Branch | Build | Coverage
--------|-------|---------
-[master] | [![](https://travis-ci.org/userfrosting/UserFrosting.svg?branch=master)][UF-Travis] | [![](https://codecov.io/gh/userfrosting/userfrosting/branch/master/graph/badge.svg)][UF-Codecov]
-[hotfix] | [![](https://travis-ci.org/userfrosting/UserFrosting.svg?branch=hotfix)][UF-Travis] | [![](https://codecov.io/gh/userfrosting/userfrosting/branch/hotfix/graph/badge.svg)][UF-Codecov]
-[develop] | [![](https://travis-ci.org/userfrosting/UserFrosting.svg?branch=develop)][UF-Travis] | [![](https://codecov.io/gh/userfrosting/userfrosting/branch/develop/graph/badge.svg)][UF-Codecov]
+| Branch | Build | Coverage | Style |
+| ------ |:-----:|:--------:|:-----:|
+| [master] | [![](https://travis-ci.org/userfrosting/UserFrosting.svg?branch=master)][UF-Travis] | [![](https://codecov.io/gh/userfrosting/userfrosting/branch/master/graph/badge.svg)][UF-Codecov] | [![][style-master]][style] |
+| [hotfix] | [![](https://travis-ci.org/userfrosting/UserFrosting.svg?branch=hotfix)][UF-Travis] | [![](https://codecov.io/gh/userfrosting/userfrosting/branch/hotfix/graph/badge.svg)][UF-Codecov] | [![][style-hotfix]][style] |
+| [develop] | [![](https://travis-ci.org/userfrosting/UserFrosting.svg?branch=develop)][UF-Travis] | [![](https://codecov.io/gh/userfrosting/userfrosting/branch/develop/graph/badge.svg)][UF-Codecov] | [![][style-develop]][style] |
 
 <!-- Links -->
 [master]: https://github.com/userfrosting/UserFrosting
@@ -12,6 +12,10 @@ Branch | Build | Coverage
 [develop]: https://github.com/userfrosting/UserFrosting/tree/develop
 [UF-Travis]: https://travis-ci.org/userfrosting/UserFrosting
 [UF-Codecov]: https://codecov.io/gh/userfrosting/userfrosting
+[style-master]: https://github.styleci.io/repos/18148206/shield?branch=master&style=flat
+[style-hotfix]: https://github.styleci.io/repos/18148206/shield?branch=hotfix&style=flat
+[style-develop]: https://github.styleci.io/repos/18148206/shield?branch=develop&style=flat
+[style]: https://github.styleci.io/repos/18148206
 
 # UserFrosting Components
 
@@ -19,8 +23,8 @@ Branch | Build | Coverage
 
 | Branch | Build | Windows Build | Coverage | Style |
 | ------ |:-----:|:-------------:|:--------:|:-----:|
-[master][Assets]  | [![][assets-master-build]][assets-travis] | [![][assets-appveyor-master]][assets-appveyor] | [![][assets-master-codecov]][assets-codecov]
-[develop][Assets-develop] | [![][assets-develop-build]][assets-travis] | [![][assets-appveyor-develop]][assets-appveyor] | [![][assets-develop-codecov]][assets-codecov]
+| [master][Assets]  | [![][assets-master-build]][assets-travis] | [![][assets-appveyor-master]][assets-appveyor] | [![][assets-master-codecov]][assets-codecov] | [![][assets-style-develop]][assets-style] |
+| [develop][Assets-develop] | [![][assets-develop-build]][assets-travis] | [![][assets-appveyor-develop]][assets-appveyor] | [![][assets-develop-codecov]][assets-codecov] | [![][assets-style-develop]][assets-style] |
 
 <!-- Links -->
 [Assets]: https://github.com/userfrosting/assets
@@ -36,6 +40,9 @@ Branch | Build | Coverage
 [assets-appveyor]: https://ci.appveyor.com/project/userfrosting/assets
 [assets-appveyor-master]: https://ci.appveyor.com/api/projects/status/02gtbpena70q46q2/branch/master?svg=true
 [assets-appveyor-develop]: https://ci.appveyor.com/api/projects/status/02gtbpena70q46q2/branch/develop?svg=true
+[assets-style-master]: https://github.styleci.io/repos/55460230/shield?branch=master&style=flat
+[assets-style-develop]: https://github.styleci.io/repos/55460230/shield?branch=develop&style=flat
+[assets-style]: https://github.styleci.io/repos/55460230
 
 
 ## [Cache] [![][cache-version]][cache-releases]
@@ -87,8 +94,8 @@ Branch | Build | Coverage
 
 | Branch | Build | Coverage | Style |
 | ------ |:-----:|:--------:|:-----:|
-[master][Fortress]  | [![][fortress-master-build]][fortress-travis] | [![][fortress-master-codecov]][fortress-codecov]
-[develop][fortress-develop] | [![][fortress-develop-build]][fortress-travis] | [![][fortress-develop-codecov]][fortress-codecov]
+| [master][Fortress]  | [![][fortress-master-build]][fortress-travis] | [![][fortress-master-codecov]][fortress-codecov] | [![][fortress-style-master]][fortress-style] |
+| [develop][fortress-develop] | [![][fortress-develop-build]][fortress-travis] | [![][fortress-develop-codecov]][fortress-codecov] | [![][fortress-style-develop]][fortress-style] |
 
 <!-- Links -->
 [Fortress]: https://github.com/userfrosting/fortress
@@ -101,6 +108,9 @@ Branch | Build | Coverage
 [fortress-releases]: https://github.com/userfrosting/fortress/releases
 [fortress-travis]: https://travis-ci.org/userfrosting/fortress
 [fortress-codecov]: https://codecov.io/gh/userfrosting/fortress
+[fortress-style-master]: https://github.styleci.io/repos/30551954/shield?branch=master&style=flat
+[fortress-style-develop]: https://github.styleci.io/repos/30551954/shield?branch=develop&style=flat
+[fortress-style]: https://github.styleci.io/repos/30551954
 
 
 ## [i18n] [![][i18n-version]][i18n-releases]
@@ -130,8 +140,8 @@ Branch | Build | Coverage
 
 | Branch | Build | Coverage | Style |
 | ------ |:-----:|:--------:|:-----:|
-[master][Session]  | [![][session-master-build]][session-travis] | [![][session-master-codecov]][session-codecov]
-[develop][session-develop] | [![][session-develop-build]][session-travis] | [![][session-develop-codecov]][session-codecov]
+| [master][Session]  | [![][session-master-build]][session-travis] | [![][session-master-codecov]][session-codecov] | [![][session-style-master]][session-style] |
+| [develop][session-develop] | [![][session-develop-build]][session-travis] | [![][session-develop-codecov]][session-codecov] | [![][session-style-develop]][session-style] |
 
 <!-- Links -->
 [Session]: https://github.com/userfrosting/session
@@ -144,14 +154,17 @@ Branch | Build | Coverage
 [session-releases]: https://github.com/userfrosting/session/releases
 [session-travis]: https://travis-ci.org/userfrosting/session
 [session-codecov]: https://codecov.io/gh/userfrosting/session
+[session-style-master]: https://github.styleci.io/repos/60301008/shield?branch=master&style=flat
+[session-style-develop]: https://github.styleci.io/repos/60301008/shield?branch=develop&style=flat
+[session-style]: https://github.styleci.io/repos/60301008
 
 
 ## [Support] [![][support-version]][support-releases]
 
 | Branch | Build | Coverage | Style |
 | ------ |:-----:|:--------:|:-----:|
-[master][Support]  | [![][support-master-build]][support-travis] | [![][support-master-codecov]][support-codecov]
-[develop][support-develop] | [![][support-develop-build]][support-travis] | [![][support-develop-codecov]][support-codecov]
+| [master][Support]  | [![][support-master-build]][support-travis] | [![][support-master-codecov]][support-codecov] | [![][support-style-master]][support-style] |
+| [develop][support-develop] | [![][support-develop-build]][support-travis] | [![][support-develop-codecov]][support-codecov] | [![][support-style-develop]][support-style] |
 
 <!-- Links -->
 [Support]: https://github.com/userfrosting/support
@@ -164,14 +177,16 @@ Branch | Build | Coverage
 [support-releases]: https://github.com/userfrosting/support/releases
 [support-travis]: https://travis-ci.org/userfrosting/support
 [support-codecov]: https://codecov.io/gh/userfrosting/support
-
+[support-style-master]: https://github.styleci.io/repos/60137523/shield?branch=master&style=flat
+[support-style-develop]: https://github.styleci.io/repos/60137523/shield?branch=develop&style=flat
+[support-style]: https://github.styleci.io/repos/60137523
 
 ## [UniformResourceLocator] [![][URI-version]][URI-releases]
 
 | Branch | Build | Windows Build | Coverage | Style |
 | ------ |:-----:|:-------------:|:--------:|:-----:|
-| [master][UniformResourceLocator] | [![][URI-master-build]][URI-travis] | [![][URI-appveyor-master]][URI-appveyor] | [![][URI-master-codecov]][URI-codecov] | [![][URI-style-master]][URI-style] |
-| [develop][URI-develop] | [![][URI-develop-build]][URI-travis] | [![][URI-appveyor-master]][URI-appveyor] | [![][URI-develop-codecov]][URI-codecov] | [![][URI-style-develop]][URI-style] |
+| [master][UniformResourceLocator] | [![][URI-master-build]][URI-travis] | [![][URI-windows-master]][URI-windows-master-build] | [![][URI-master-codecov]][URI-codecov] | [![][URI-style-master]][URI-style] |
+| [develop][URI-develop] | [![][URI-develop-build]][URI-travis] | [![][URI-windows-develop]][URI-windows-develop-build] | [![][URI-develop-codecov]][URI-codecov] | [![][URI-style-develop]][URI-style] |
 
 <!-- Links -->
 [UniformResourceLocator]: https://github.com/userfrosting/uniformresourcelocator
@@ -187,21 +202,7 @@ Branch | Build | Coverage
 [URI-style-master]: https://github.styleci.io/repos/128138460/shield?branch=master&style=flat
 [URI-style-develop]: https://github.styleci.io/repos/128138460/shield?branch=develop&style=flat
 [URI-style]: https://github.styleci.io/repos/128138460
-[URI-appveyor]: https://ci.appveyor.com/project/userfrosting/uniformresourcelocator
-[URI-appveyor-master]: https://ci.appveyor.com/api/projects/status/cu1hfuar357788u1/branch/master?svg=true
-[URI-appveyor-develop]: https://ci.appveyor.com/api/projects/status/cu1hfuar357788u1/branch/develop?svg=true
-
-
-# UserFrosting Sprinkles
-
-## [Pastries] 
-
-
-| Branch | Build |
-| ------ |:-----:|
-[master][Pastries]
-[develop][Pastries-develop]
-
-<!-- Links -->
-[Pastries]: https://github.com/userfrosting/pastries
-[Pastries-develop]: https://github.com/userfrosting/pastries/tree/develop
+[URI-windows-master-build]: https://github.com/userfrosting/UniformResourceLocator/actions?query=branch%3Amaster
+[URI-windows-develop-build]: https://github.com/userfrosting/UniformResourceLocator/actions?query=branch%3Adevelop
+[URI-windows-master]: https://img.shields.io/github/workflow/status/userfrosting/UniformResourceLocator/Windows%20Build
+[URI-windows-develop]: https://img.shields.io/github/workflow/status/userfrosting/UniformResourceLocator/Windows%20Build/develop
