@@ -8,6 +8,7 @@
 
 - [Roadmap for 4.5](Roadmap-for-UserFrosting-4.5)
 - [Roadmap for 5.0](Roadmap-for-UserFrosting-5)
+- [Roadmap for future versions](Roadmap-for-future-versions)
 
 ## Old releases
 
