@@ -1,6 +1,6 @@
-**Main goals** : Manage sprinkles using Composer, introduce Vue.js support
+**Main goals** : Rework core Sprinkle structure
 
-**Status**: Planning stage. See [UF5 Prototype](https://github.com/Silic0nS0ldier/uf5-prototype)
+**Status**: Planning stage. See [UF5 Prototype](https://github.com/Silic0nS0ldier/uf5-prototype), [UserFrosting 5.0 Planning](https://github.com/userfrosting/UserFrosting/discussions/1154)
 
 **Related Milestone**: [5.0](https://github.com/userfrosting/UserFrosting/milestone/14)
 
@@ -8,11 +8,7 @@
 
 ### Sprinkles Management
 
-The main goal of V5 is to separate the default sprinkles in their own repo that will be managed by Composer ([#830](https://github.com/userfrosting/UserFrosting/issues/830)). 
-
-This will make testing and integration easier, a single repo with all sprinkles + support package is proposed, in a new repository (eg `UserFrosting/UserFrosting-src`). Each sprinkle could then be automatically split into they own repo, each found on composer.
-
-A basic install would then be the shell, and all sprinkles, including core, loaded by Composer. 
+The main goal of V5 is to separate the default sprinkles in their own repo that will be managed by Composer ([#830](https://github.com/userfrosting/UserFrosting/issues/830)), effectively making UF a Skeleton repo. This will make testing and integration easier, butt also easier to develop your own app with UF from the skeleton. 
 
 Finally, since Composer is handling all the magic, sprinkle and core dependencies for sprinkle could be introduced. [Composer extras could also be used](https://github.com/mcamara/laravel-localization/blob/1497c94e92f7b211bd9ea090ab627dac36a75a88/composer.json#L35-L44).
 
@@ -47,7 +43,6 @@ Starting with UF5, only the English locale will be shipped in a default install 
 ## Dependencies upgrade
 
 - [ ] Upgrade Slim from V3 to V4
-- [ ] Upgrade Laravel packages from 5.8 to 7.x
 - [ ] Upgrade Twig from V2 to V3
 
 ## Other Features
